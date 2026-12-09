@@ -357,7 +357,72 @@ def _load_yaml(path: Path) -> dict | None:
         data = yaml.load(text, Loader=_LOADER)  # ruff: ignore[unsafe-yaml-load]
     except (yaml.YAMLError, OSError):
         return None
-    return data if isinstance(data, dict) else None
+    if not isinstance(data, dict):
+        return None
+    if path.name == "charmcraft.yaml":
+        data = apply_extensions(data)
+    return data
+
+
+# The 12-factor framework extensions (charmcraft/extensions/app.py, read at
+# canonical/charmcraft@c876ff12) merge these into charmcraft.yaml at pack
+# time. A charm using one declares none of them itself, so reading the YAML
+# as written reported every such charm as having no container, no ingress
+# and no observability relations — and, with no container, as workload-less.
+# The packed charm is what Juju sees, so that is what we read.
+#
+# Only the endpoints every version of every framework adds are here: tracing,
+# databases, s3, oauth and smtp are *supported* (their libs are bundled) but
+# the charm must still declare the endpoint, so a charm that does not has not
+# got one. The V2 classes (26.04 bases) swap `secret-storage` for `peers` and
+# rename the container to `app`; neither changes any fact read downstream.
+_FRAMEWORK_EXTENSIONS = frozenset({
+    "flask-framework",
+    "django-framework",
+    "go-framework",
+    "fastapi-framework",
+    "expressjs-framework",
+    "spring-boot-framework",
+})
+_FRAMEWORK_SNIPPET: dict[str, dict[str, dict]] = {
+    "requires": {
+        "logging": {"interface": "loki_push_api"},
+        "ingress": {"interface": "ingress", "limit": 1},
+    },
+    "provides": {
+        "metrics-endpoint": {"interface": "prometheus_scrape"},
+        "grafana-dashboard": {"interface": "grafana_dashboard"},
+    },
+    "peers": {"secret-storage": {"interface": "secret-storage"}},
+}
+
+
+def apply_extensions(data: dict) -> dict:
+    """Return `data` with what a framework extension adds at pack time merged in.
+
+    The charm's own keys win: charmcraft refuses to pack a charm that
+    redeclares an extension's endpoint, so an overlap means the YAML is not
+    one charmcraft would build, and the declared value is the better guess.
+    `data` is not mutated; the result is a shallow copy when anything changes.
+    """
+    exts = data.get("extensions")
+    if not isinstance(exts, list):
+        return data
+    framework = next((e for e in exts if e in _FRAMEWORK_EXTENSIONS), None)
+    if framework is None:
+        return data
+    out = dict(data)
+    for role, endpoints in _FRAMEWORK_SNIPPET.items():
+        declared = out.get(role)
+        merged = {k: dict(v) for k, v in endpoints.items()}
+        if isinstance(declared, dict):
+            merged.update(declared)
+        out[role] = merged
+    if not (isinstance(out.get("containers"), dict) and out["containers"]):
+        name = framework.removesuffix("-framework")
+        container = f"{name}-app" if name in ("flask", "django") else "app"
+        out["containers"] = {container: {"resource": f"{container}-image"}}
+    return out
 
 
 def _find_metadata_files(charm_root: Path) -> list[Path]:

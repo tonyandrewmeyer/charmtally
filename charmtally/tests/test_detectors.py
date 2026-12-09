@@ -1250,6 +1250,42 @@ def test_requires_interface_invert_does_not_fire_without_metadata(tmp_path: Path
     assert ev == []
 
 
+def _role_feature(interfaces: list[str], role: str) -> Feature:
+    return Feature(
+        name="iface.test",
+        library="metadata",
+        summary="t",
+        scope="any",
+        detectors=(
+            Detector(kind="requires-interface", config={"interfaces": interfaces, "role": role}),
+        ),
+    )
+
+
+def test_requires_interface_role_provides_matches(tmp_path: Path) -> None:
+    _write_metadata(
+        tmp_path,
+        "name: t\nprovides:\n  metrics-endpoint:\n    interface: prometheus_scrape\n",
+    )
+    ev = detect_feature(tmp_path, _role_feature(["prometheus_scrape"], "provides"))
+    assert [e.snippet for e in ev] == ["provides metrics-endpoint: prometheus_scrape"]
+
+
+def test_requires_interface_role_provides_ignores_requires(tmp_path: Path) -> None:
+    _write_metadata(
+        tmp_path,
+        "name: t\nrequires:\n  metrics-endpoint:\n    interface: prometheus_scrape\n",
+    )
+    assert detect_feature(tmp_path, _role_feature(["prometheus_scrape"], "provides")) == []
+
+
+def test_requires_interface_sees_framework_extension_endpoints(tmp_path: Path) -> None:
+    """Packed relations from a charmcraft extension count, as they do in metadata.read."""
+    (tmp_path / "charmcraft.yaml").write_text("name: t\nextensions: [flask-framework]\n")
+    ev = detect_feature(tmp_path, _requires_feature(["ingress"]))
+    assert [e.snippet for e in ev] == ["requires ingress: ingress"]
+
+
 # ── relation-count (requires-N / provides-N buckets) ─────────────────────────
 
 

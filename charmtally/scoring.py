@@ -96,6 +96,9 @@ def score_absent(
                 "unconditional-init charm — reconcile runs from __init__ on every event",
             )
 
+    if feature_name.startswith("iface."):
+        return _score_iface(feature_name, features, meta)
+
     if feature_name == "pebble.checks":
         if meta.has_containers:
             return Score(
@@ -268,6 +271,111 @@ def score_absent(
         )
 
     return Score(SCORE_NOT_APPLICABLE, "no rule defined for this feature")
+
+
+# The interfaces that make a charm the *other end* of an `iface.*` feature:
+# Prometheus is not missing a metrics endpoint, it is what one is for. Keyed
+# by feature; each entry is (role, interfaces) on the charm being scored.
+# `cos_agent` on the requires side is grafana-agent / opentelemetry-collector,
+# which collect all three COS signals on behalf of the charms around them.
+_INGRESS_INTERFACES = frozenset({
+    "ingress",
+    "ingress_per_unit",
+    "traefik_route",
+    "haproxy-route",
+    "haproxy-route-tcp",
+    "nginx-route",
+    "istio_ingress_route",
+})
+_IFACE_PROVIDERS: dict[str, tuple[tuple[str, frozenset[str]], ...]] = {
+    "iface.ingress": (("provides", _INGRESS_INTERFACES),),
+    "iface.metrics": (("requires", frozenset({"prometheus_scrape", "cos_agent"})),),
+    "iface.logs": (
+        ("provides", frozenset({"loki_push_api"})),
+        ("requires", frozenset({"cos_agent"})),
+    ),
+    "iface.dashboards": (("requires", frozenset({"grafana_dashboard", "cos_agent"})),),
+    "iface.tracing": (("provides", frozenset({"tracing", "otlp"})),),
+    "iface.tls": (("provides", frozenset({"tls-certificates"})),),
+}
+
+# (signal, the interface a K8s charm sends it over). A machine charm sends
+# metrics, logs and dashboards over `cos_agent` instead; traces always go over
+# `tracing`, which is also how the agent's own tracing pipeline is fed.
+_IFACE_OBSERVABILITY = {
+    "iface.metrics": ("metrics", "prometheus_scrape"),
+    "iface.logs": ("logs", "loki_push_api"),
+    "iface.dashboards": ("dashboards", "grafana_dashboard"),
+    "iface.tracing": ("traces", "tracing"),
+}
+
+# Charms that exist to be someone else's relation partner in a test.
+# Matched on the declared charm name; see `ceilings._TEST_FIXTURES`.
+_TEST_FIXTURE_NAMES = frozenset({"any-charm"})
+
+
+def _score_iface(feature_name: str, features: dict[str, dict], meta: CharmMeta) -> Score:
+    """Score a missing standard integration (`iface.*`).
+
+    Only ingress, the four observability signals and TLS are ever a gap, and
+    only for a charm with a visible workload: a container, or a machine charm
+    that opens a port. Not for subordinates, test fixtures, or the charm on
+    the other end of the integration (see `_IFACE_PROVIDERS`).
+    Object storage and identity are descriptive: whether a workload wants
+    them is a fact about the workload, and the metadata cannot tell us.
+    """
+    if feature_name not in _IFACE_PROVIDERS:
+        return Score(
+            SCORE_NOT_APPLICABLE,
+            "descriptive signal — not every workload needs this integration",
+        )
+    if meta.charm_name in _TEST_FIXTURE_NAMES:
+        return Score(SCORE_NOT_APPLICABLE, "test fixture charm")
+    if meta.is_subordinate:
+        return Score(
+            SCORE_NOT_APPLICABLE, "subordinate charm — integrations belong to its principal"
+        )
+    # `is_workload_less` cannot answer this: it calls every machine charm
+    # workload-less, systemd services included. A container or an opened port
+    # is the evidence there is something to observe and reach. A machine
+    # charm running a workload that listens on nothing reads as not-applicable.
+    if not (meta.has_containers or _is_present(features, "ops.open-ports")):
+        return Score(
+            SCORE_NOT_APPLICABLE,
+            "no container and no opened ports — no visible workload to integrate",
+        )
+    for role, interfaces in _IFACE_PROVIDERS[feature_name]:
+        hit = next(
+            (r for r in meta.relations if r.role == role and r.interface in interfaces), None
+        )
+        if hit is not None:
+            return Score(
+                SCORE_NOT_APPLICABLE,
+                f"charm is the other end of this integration ({role} {hit.interface})",
+            )
+
+    observability = _IFACE_OBSERVABILITY.get(feature_name)
+    if observability is not None:
+        signal, interface = observability
+        if not meta.has_containers and feature_name != "iface.tracing":
+            interface = "cos_agent"
+        return Score(
+            SCORE_WORTH_CONSIDERING,
+            f"workload charm with no way to send {signal} to COS — integrate via {interface}",
+        )
+
+    if feature_name == "iface.ingress":
+        return Score(
+            SCORE_WORTH_CONSIDERING,
+            "charm serves network traffic but declares no ingress integration",
+        )
+    # iface.tls
+    if _is_present(features, "iface.ingress"):
+        return Score(SCORE_NOT_APPLICABLE, "TLS can be terminated at the charm's ingress")
+    return Score(
+        SCORE_WORTH_CONSIDERING,
+        "charm serves network traffic with neither ingress nor a tls-certificates integration",
+    )
 
 
 def annotate_present(feature_name: str, meta: CharmMeta) -> Score | None:

@@ -1432,6 +1432,111 @@ features:
           - arangodb
           - db2
 
+  # ── standard integrations (metadata: requires / provides) ──────────────────
+  #
+  # Whether a charm offers the integrations an operator expects to wire up
+  # around any workload: ingress, the four observability signals, and TLS.
+  # Read from the packed metadata, so a charmcraft framework extension's
+  # endpoints count (see `metadata.apply_extensions`). `cos_agent` stands for
+  # metrics, logs and dashboards at once, because a machine charm hands all
+  # three to the agent over that one relation.
+  #
+  # These are the only `iface.*` features scoring calls a gap; see
+  # `scoring._score_iface` for when each one applies. `iface.object-storage`
+  # and `iface.identity` are descriptive: unlike observability, not every
+  # workload wants them, and nothing in the metadata says which do.
+
+  - name: iface.ingress
+    library: metadata
+    summary: Charm requires an ingress integration.
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces:
+          - ingress
+          - ingress_per_unit
+          - traefik_route
+          - haproxy-route
+          - haproxy-route-tcp
+          - nginx-route
+          - istio_ingress_route
+
+  - name: iface.metrics
+    library: metadata
+    summary: Charm exposes metrics to COS (prometheus_scrape or cos_agent).
+    scope: any
+    detect:
+      - kind: requires-interface
+        role: provides
+        interfaces: [prometheus_scrape, cos_agent]
+
+  - name: iface.logs
+    library: metadata
+    summary: Charm ships logs to COS (loki_push_api or cos_agent).
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces: [loki_push_api]
+      - kind: requires-interface
+        role: provides
+        interfaces: [cos_agent]
+
+  - name: iface.dashboards
+    library: metadata
+    summary: Charm provides Grafana dashboards (grafana_dashboard or cos_agent).
+    scope: any
+    detect:
+      - kind: requires-interface
+        role: provides
+        interfaces: [grafana_dashboard, cos_agent]
+
+  - name: iface.tracing
+    library: metadata
+    summary: Charm requires a tracing integration (tracing or otlp).
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces: [tracing, otlp]
+    notes: |
+      One interface carries both charm tracing (ops[tracing] sending the
+      charm's own spans) and workload tracing, and the metadata does not say
+      which an endpoint is for. `ops.tracing` is the charm-tracing half.
+
+  - name: iface.tls
+    library: metadata
+    summary: Charm requires TLS certificates (tls-certificates).
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces: [tls-certificates]
+    notes: |
+      `certificate_transfer` is deliberately absent: it hands a charm a CA to
+      *trust*, not a certificate to serve with.
+
+  - name: iface.object-storage
+    library: metadata
+    summary: Charm requires an object-storage integration (s3, azure, swift).
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces: [s3, object-storage, azure_storage, swift]
+
+  - name: iface.identity
+    library: metadata
+    summary: Charm requires an identity / auth integration.
+    scope: any
+    detect:
+      - kind: requires-interface
+        interfaces:
+          - oauth
+          - oidc-client
+          - ldap
+          - saml
+          - forward_auth
+          - auth_proxy
+          - keystone
+          - keystone-credentials
+
   # ── relation-count buckets (metadata: requires / provides) ─────────────────
   #
   # Descriptive: bucket each charm by how many requires / provides

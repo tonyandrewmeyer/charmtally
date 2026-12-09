@@ -469,3 +469,78 @@ def test_manual_tracing_gap_only_for_a_charm_with_tracing_enabled():
 def test_manual_tracing_not_applicable_without_the_dependency():
     s = score_absent("ops.tracing.manual", {}, _meta())
     assert s.label == SCORE_NOT_APPLICABLE
+
+
+# ── iface.* (standard integrations) ───────────────────────────────────────────
+
+_OPENS_PORTS = {"ops.open-ports": {"present": True}}
+
+
+@pytest.mark.parametrize(
+    "feature", ["iface.ingress", "iface.metrics", "iface.logs", "iface.dashboards", "iface.tls"]
+)
+def test_iface_gap_for_k8s_workload(feature):
+    s = score_absent(feature, {}, _meta(has_containers=True))
+    assert s.label == SCORE_WORTH_CONSIDERING
+
+
+def test_iface_gap_for_machine_charm_that_opens_ports():
+    s = score_absent("iface.ingress", _OPENS_PORTS, _meta())
+    assert s.label == SCORE_WORTH_CONSIDERING
+
+
+def test_iface_not_applicable_without_visible_workload():
+    """A machine charm opening no ports could be an integrator or a configurator."""
+    s = score_absent("iface.metrics", {}, _meta())
+    assert s.label == SCORE_NOT_APPLICABLE
+
+
+def test_iface_not_applicable_for_subordinate():
+    s = score_absent("iface.logs", _OPENS_PORTS, _meta(is_subordinate=True))
+    assert s.label == SCORE_NOT_APPLICABLE
+
+
+def test_iface_not_applicable_for_test_fixture():
+    s = score_absent("iface.ingress", {}, _meta(has_containers=True, charm_name="any-charm"))
+    assert s.label == SCORE_NOT_APPLICABLE
+
+
+@pytest.mark.parametrize(
+    ("feature", "relation"),
+    [
+        ("iface.ingress", _rel("ingress", "provides", "ingress")),
+        ("iface.metrics", _rel("metrics-endpoint", "requires", "prometheus_scrape")),
+        ("iface.logs", _rel("logging", "provides", "loki_push_api")),
+        ("iface.logs", _rel("cos-agent", "requires", "cos_agent")),
+        ("iface.dashboards", _rel("grafana-dashboard", "requires", "grafana_dashboard")),
+        ("iface.tracing", _rel("tracing", "provides", "tracing")),
+        ("iface.tls", _rel("certificates", "provides", "tls-certificates")),
+    ],
+)
+def test_iface_not_applicable_for_the_other_end(feature, relation):
+    """Prometheus is not missing a metrics endpoint; it is what one is for."""
+    s = score_absent(feature, {}, _meta(has_containers=True, relations=(relation,)))
+    assert s.label == SCORE_NOT_APPLICABLE
+    assert "other end" in s.rationale
+
+
+def test_iface_tls_not_applicable_behind_ingress():
+    feats = {"iface.ingress": {"present": True}}
+    s = score_absent("iface.tls", feats, _meta(has_containers=True))
+    assert s.label == SCORE_NOT_APPLICABLE
+
+
+def test_iface_machine_observability_points_at_cos_agent():
+    s = score_absent("iface.metrics", _OPENS_PORTS, _meta())
+    assert "cos_agent" in s.rationale
+
+
+@pytest.mark.parametrize("feature", ["iface.object-storage", "iface.identity"])
+def test_iface_descriptive_features_are_never_gaps(feature):
+    s = score_absent(feature, {}, _meta(has_containers=True))
+    assert s.label == SCORE_NOT_APPLICABLE
+
+
+def test_iface_reactive_charm_short_circuits():
+    s = score_absent("iface.ingress", {}, _meta(has_containers=True, is_reactive=True))
+    assert s.label == SCORE_NOT_APPLICABLE

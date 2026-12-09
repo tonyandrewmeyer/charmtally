@@ -891,3 +891,58 @@ def test_functional_zaza_set_counts(tmp_path: Path) -> None:
     (tmp_path / "tests" / "functional" / "tests").mkdir(parents=True)
     (tmp_path / "tests" / "functional" / "tests" / "tests.yaml").write_text("tests: [t.T]\n")
     assert read(tmp_path).has_integration_tests is True
+
+
+# charmcraft framework extensions
+
+
+_FLASK_CHARM = """\
+type: charm
+name: web
+extensions:
+  - flask-framework
+requires:
+  postgresql:
+    interface: postgresql_client
+"""
+
+
+def test_framework_extension_adds_packed_relations(tmp_path: Path) -> None:
+    """A flask-framework charm gets what charmcraft merges in at pack time."""
+    (tmp_path / "charmcraft.yaml").write_text(_FLASK_CHARM)
+    meta = read(tmp_path)
+    got = {(r.role, r.name, r.interface) for r in meta.relations}
+    assert {
+        ("requires", "postgresql", "postgresql_client"),
+        ("requires", "logging", "loki_push_api"),
+        ("requires", "ingress", "ingress"),
+        ("provides", "metrics-endpoint", "prometheus_scrape"),
+        ("provides", "grafana-dashboard", "grafana_dashboard"),
+        ("peers", "secret-storage", "secret-storage"),
+    } <= got
+    assert meta.has_containers is True
+    assert meta.is_workload_less is False
+
+
+def test_framework_extension_declared_endpoint_wins(tmp_path: Path) -> None:
+    (tmp_path / "charmcraft.yaml").write_text(
+        "type: charm\nname: web\nextensions: [go-framework]\n"
+        "requires:\n  ingress:\n    interface: traefik_route\n"
+    )
+    ingress = [r for r in read(tmp_path).relations if r.name == "ingress"]
+    assert [r.interface for r in ingress] == ["traefik_route"]
+
+
+def test_unknown_extension_adds_nothing(tmp_path: Path) -> None:
+    (tmp_path / "charmcraft.yaml").write_text(
+        "type: charm\nname: x\nextensions: [something-else]\n"
+    )
+    meta = read(tmp_path)
+    assert meta.relations == ()
+    assert meta.has_containers is False
+
+
+def test_extension_only_applies_to_charmcraft_yaml(tmp_path: Path) -> None:
+    """`extensions:` is a charmcraft.yaml key; metadata.yaml never carries one that packs."""
+    (tmp_path / "metadata.yaml").write_text("name: x\nextensions: [flask-framework]\n")
+    assert read(tmp_path).has_containers is False

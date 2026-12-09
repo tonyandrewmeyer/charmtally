@@ -23,6 +23,7 @@ Python files `_select_files` returns.
     yaml-key           — a mapping key present in YAML matching a glob
     pytest-config-key  — a pytest setting in pyproject/pytest.ini/setup.cfg/tox.ini
     requires-interface — an interface named in the metadata `requires:` block
+                         (or `provides:` / `peers:`, with `role:`)
     relation-count     — bucket the charm by its requires/provides/peers count
     requirement        — a Python dependency declared in charmcraft.yaml,
                          pyproject.toml or a requirements file, optionally
