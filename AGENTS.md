@@ -124,6 +124,22 @@ rocks.csv ─────────────────► scan-rocks ─�
   reads as `unknown`, never as "no ceiling".
   Optional-vs-mandatory is not knowable from the metadata, so the claim is
   about the interface rather than the deployment.
+- `metadata._load_yaml` reads a `charmcraft.yaml` as **packed**, not as
+  written: a charm using a 12-factor framework extension (`flask-framework`
+  and its five siblings) gets the container, ingress, logging,
+  metrics-endpoint and grafana-dashboard endpoints charmcraft merges in
+  (`metadata.apply_extensions`). Read as written, every such charm had no
+  container, no relations it hadn't spelled out, and — with no container —
+  was workload-less. Detectors and `metadata.read` share the loader, so they
+  agree; if charmcraft grows an extension's snippet, update the constant.
+- `iface.*` features — the "standard integrations" a workload is expected
+  to offer (ingress, metrics, logs, dashboards, tracing, TLS), plus
+  descriptive `iface.object-storage` / `iface.identity`. Scoring
+  (`scoring._score_iface`) only calls the first six a gap, and only for a
+  charm with a *visible workload* — a container, or `ops.open-ports` — not
+  `is_workload_less`, which labels every machine charm workload-less. The
+  charm on the other end (Prometheus for metrics, traefik for ingress) and
+  subordinates are not-applicable; TLS is not-applicable behind ingress.
 - `charmtally/layout.py` — where a charm's integration tests are, which is
   not always under its root. Three layouts: `tests/integration/*.py` beside
   `src/`; a monorepo's one shared `tests/integration/` at the repo root (or

@@ -298,10 +298,16 @@ _ZAZA_KEY_RE = re.compile(r"^(?:gate_bundles|smoke_bundles|dev_bundles|tests):",
 
 
 def _detect_requires_interface(source: CharmSource, config: dict) -> list[Evidence]:
-    """Match `requires:` block interfaces in charmcraft.yaml / metadata.yaml.
+    """Match relation interfaces in charmcraft.yaml / metadata.yaml.
 
     config:
-      interfaces: list of interface names to match on the `requires` block.
+      interfaces: list of interface names to match.
+      role:       which block to read — "requires" (the default, and what
+                  every `db.*` feature wants), "provides" or "peers". The
+                  observability interfaces are split across both sides
+                  (a charm *provides* `prometheus_scrape` but *requires*
+                  `loki_push_api`), so a feature wanting both lists two
+                  detectors rather than one that ignores the role.
       invert:     bool — if True, evidence is emitted only when the charm
                   has metadata but NONE of the listed interfaces are required
                   (used for `db.none`-style "absence of any known variant"
@@ -309,6 +315,7 @@ def _detect_requires_interface(source: CharmSource, config: dict) -> list[Eviden
     """
     wanted = set(config.get("interfaces") or [])
     invert = bool(config.get("invert"))
+    role = config.get("role", "requires")
     meta_files = source.metadata_files()
     if not meta_files:
         return []
@@ -321,14 +328,14 @@ def _detect_requires_interface(source: CharmSource, config: dict) -> list[Eviden
         rel = str(meta_path.relative_to(source.charm_root))
         if first_meta_rel is None:
             first_meta_rel = rel
-        block = data.get("requires") or {}
+        block = data.get(role) or {}
         if not isinstance(block, dict):
             continue
         for name, info in block.items():
             iface = (info or {}).get("interface", "") if isinstance(info, dict) else ""
             if iface in wanted:
                 matches.append(
-                    Evidence(rel, 0, "requires-interface", f"requires {name}: {iface}"[:120])
+                    Evidence(rel, 0, "requires-interface", f"{role} {name}: {iface}"[:120])
                 )
     if invert:
         if first_meta_rel is not None and not matches:
