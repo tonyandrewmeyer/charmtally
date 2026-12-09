@@ -284,3 +284,32 @@ exceptions:
       the same charm as the `reconcile` row #47 re-confirmed; the two buckets
       are independent questions and only the collect-status one has moved.
     source: "CALIBRATION.md:540 (#15); results.json ops.collect-status evidence at repo_sha d6d292b1"
+
+  - slug: "discourse-k8s-operator"
+    bucket: "reconcile"
+    ledger_verdict: "FP"
+    accepted: "2026-12-09"
+    reason: >-
+      The charm moved, and the detector gap it now hits is follow-up #18's,
+      still open. #21 read a single-relation OAuth handler, which cut #1 now
+      drops. Upstream #548 (f2fbe920, "Prioritize Valkey over Redis") added
+      `_on_valkey_relation_changed` (src/charm.py:124), bound to
+      `resource_created`, `endpoints_changed` and `authentication_updated` from
+      `ValkeyRequirer(self, VALKEY_RELATION_NAME)` plus
+      `self.on[VALKEY_RELATION_NAME].relation_broken`. All four belong to the
+      one valkey endpoint, but the three library events carry no relation
+      prefix, so cut #1 cannot see that. Same shape as content-cache's
+      certificate-transfer binding. The handler only calls
+      `_setup_and_activate`, so this is relation-scoped plumbing, not a
+      charm-wide reconcile.
+    source: "CALIBRATION.md:855 (#21); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
+
+  - slug: "discourse-k8s-operator"
+    bucket: "delta"
+    ledger_verdict: "TP"
+    accepted: "2026-12-09"
+    reason: >-
+      Still delta, per the #34 verdict. It leaves the delta bucket only
+      because the `reconcile` false positive above takes it, and delta is the
+      residual. Closes when follow-up #18 does.
+    source: "CALIBRATION.md:3817 (#34); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
