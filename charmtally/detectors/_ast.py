@@ -160,7 +160,9 @@ def _relation_prefix(event: str) -> str | None:
     return None
 
 
-def _is_relation_scoped_binding(events: set[str]) -> bool:
+def _is_relation_scoped_binding(
+    events: set[str], library_endpoints: dict[str, str | None] | None = None
+) -> bool:
     """CALIBRATION #21 cut #1: every qualifying event is a standard.
 
     relation-lifecycle event, and they come from at most 2 distinct relation
@@ -170,10 +172,19 @@ def _is_relation_scoped_binding(events: set[str]) -> bool:
     — one relation's own lifecycle) and the mirrored-relation shape
     (`loki-k8s-operator` — two relation endpoints, each contributing only
     standard lifecycle events).
+
+    Follow-up #18: an event off a relation library's object
+    (`self.certs.on.certificate_available`, where `self.certs =
+    Requirer(self, RELATION_NAME)`) is that relation's too, though its name
+    carries no prefix. `library_endpoints` maps such events to the endpoint
+    key `_library_endpoint` resolved for them; see `ObserveContext`.
     """
+    library_endpoints = library_endpoints or {}
     prefixes: set[str] = set()
     for event in events:
         prefix = _relation_prefix(event)
+        if prefix is None:
+            prefix = library_endpoints.get(event)
         if prefix is None:
             return False
         prefixes.add(prefix)
@@ -431,6 +442,139 @@ def _event_name(node: ast.expr, relation_names: dict[str, str] | None = None) ->
 # is a real, verified-negative shape this exclusion is required to catch.
 _LOOP_ACTION_SUFFIX = "_action"
 
+# Keyword arguments a relation library's constructor takes the endpoint by.
+# `relationship_name` is the tls-certificates spelling.
+_RELATION_NAME_KWARGS = frozenset({
+    "relation_name",
+    "relationship_name",
+    "endpoint",
+    "endpoint_name",
+    "integration_name",
+})
+# A positional argument passed by name is read as the relation's only when
+# the name says so (`VALKEY_RELATION_NAME`, `self._endpoint`): positionally,
+# a library can take anything — a container name, a port list.
+_RELATION_NAME_IDENT_RE = re.compile(r"relation|endpoint|integration", re.IGNORECASE)
+
+
+def _relation_arg_key(call: ast.Call, relation_names: dict[str, str]) -> str | None:
+    """Return the endpoint key of the relation a library constructor is bound to.
+
+    Follow-up #18. Matches `Lib(self, <name>, ...)` — `self` first, the
+    relation name second — and `Lib(..., relation_name=<name>)`. The key is
+    the relation's literal name where one is in reach (a string literal, or a
+    `self.<attr>` with a same-class literal binding), so it unifies with
+    `self.on["<name>"].relation_*` events; otherwise the expression's
+    spelling, which is still one key per endpoint.
+    """
+    arg: ast.expr | None = None
+    for kw in call.keywords:
+        if kw.arg in _RELATION_NAME_KWARGS:
+            arg = kw.value
+            break
+    by_keyword = arg is not None
+    if (
+        arg is None
+        and len(call.args) >= 2
+        and isinstance(call.args[0], ast.Name)
+        and call.args[0].id == "self"
+    ):
+        arg = call.args[1]
+    if arg is None:
+        return None
+    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+        return arg.value
+    if isinstance(arg, ast.Name) and (by_keyword or _RELATION_NAME_IDENT_RE.search(arg.id)):
+        return f"name:{arg.id}"
+    if (
+        isinstance(arg, ast.Attribute)
+        and isinstance(arg.value, ast.Name)
+        and arg.value.id == "self"
+        and (by_keyword or _RELATION_NAME_IDENT_RE.search(arg.attr))
+    ):
+        return relation_names.get(arg.attr, f"self.{arg.attr}")
+    return None
+
+
+def _resolve_library_endpoints(
+    src: SourceFile,
+    parent_map: dict[ast.AST, ast.AST],
+    relation_names_by_class: dict[int, dict[str, str]],
+) -> dict[int, dict[str, str]]:
+    """Map each `ClassDef`'s id to `{attr: endpoint_key}` for relation libraries.
+
+    One entry per `self.<attr> = Lib(...)` assignment anywhere in the class
+    whose call `_relation_arg_key` resolves. An attribute assigned twice with
+    different keys is dropped rather than guessed at.
+    """
+    result: dict[int, dict[str, str]] = {}
+    conflicted: set[tuple[int, str]] = set()
+    for node in src.nodes(ast.Assign):
+        if not (
+            len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Attribute)
+            and isinstance(node.targets[0].value, ast.Name)
+            and node.targets[0].value.id == "self"
+            and isinstance(node.value, ast.Call)
+        ):
+            continue
+        cls = _enclosing_class(node, parent_map)
+        if cls is None:
+            continue
+        key = _relation_arg_key(node.value, relation_names_by_class.get(id(cls), {}))
+        if key is None:
+            continue
+        attr = node.targets[0].attr
+        mapping = result.setdefault(id(cls), {})
+        if (id(cls), attr) in conflicted:
+            continue
+        if mapping.get(attr, key) != key:
+            del mapping[attr]
+            conflicted.add((id(cls), attr))
+            continue
+        mapping[attr] = key
+    return result
+
+
+def _library_endpoint(
+    node: ast.expr, ctx: ObserveContext, cls: ast.ClassDef | None, call: ast.Call
+) -> str | None:
+    """Return the endpoint key of a library event expression, or None.
+
+    `self.<attr>.on.<event>` and `self.<attr>.<sub>.on.<event>` resolve when
+    `self.<attr>` is a relation library (`ctx.library_endpoints_by_class`).
+    So does a local alias of any part of that chain, assigned in the same
+    function as the `observe` call — one hop, like the loop lists. The charm's
+    own `self.on...` events are never library events.
+    """
+    if cls is None or not isinstance(node, ast.Attribute):
+        return None
+    endpoints = ctx.library_endpoints_by_class.get(id(cls))
+    if not endpoints:
+        return None
+    base: ast.expr = node.value
+    hopped = False
+    while True:
+        chain: list[str] = []
+        while isinstance(base, ast.Attribute):
+            chain.append(base.attr)
+            base = base.value
+        if not isinstance(base, ast.Name):
+            return None
+        if base.id == "self":
+            if not chain or chain[-1] == "on":
+                return None
+            return endpoints.get(chain[-1])
+        if hopped:
+            return None
+        func = _enclosing_function(call, ctx.parent_map)
+        aliased = ctx.attr_assigns.get((id(func), base.id))
+        if aliased is None:
+            return None
+        base = aliased
+        hopped = True
+
+
 # Key under which the resolution tables are cached on a `SourceFile`.
 _OBSERVE_ANALYSIS = "observe"
 
@@ -447,12 +591,34 @@ class ObserveContext:
     instead of restating how to build them.
     """
 
-    __slots__ = ("aliases", "loop_elements", "parent_map", "relation_names_by_class")
+    __slots__ = (
+        "aliases",
+        "attr_assigns",
+        "library_endpoints_by_class",
+        "loop_elements",
+        "parent_map",
+        "relation_names_by_class",
+    )
 
     def __init__(self, src: SourceFile) -> None:
         self.parent_map = _build_parent_map(src)
         self.aliases = _resolve_observe_aliases(src, self.parent_map)
         self.relation_names_by_class = _resolve_relation_names(src)
+        self.library_endpoints_by_class = _resolve_library_endpoints(
+            src, self.parent_map, self.relation_names_by_class
+        )
+
+        # Same-function `name = <attribute chain>` assignments, for resolving
+        # `events = self.lib.interface.on; observe(events.x, ...)` one hop.
+        self.attr_assigns: dict[tuple[int, str], ast.Attribute] = {}
+        for node in src.nodes(ast.Assign):
+            if (
+                len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+                and isinstance(node.value, ast.Attribute)
+            ):
+                func = _enclosing_function(node, self.parent_map)
+                self.attr_assigns[id(func), node.targets[0].id] = node.value
 
         # Same-function `NAME = [literal, ...]` assignments, for resolving a
         # for-loop whose `.iter` is a bare Name rather than an inline literal.
@@ -493,8 +659,12 @@ def build_observe_context(src: SourceFile) -> ObserveContext:
 
 def iter_observe_bindings(
     src: SourceFile, ctx: ObserveContext, exclude_suffixes: tuple[str, ...]
-) -> Iterator[tuple[str, str, ast.Call]]:
-    """Yield every `(event, handler, call)` binding `framework.observe` makes.
+) -> Iterator[tuple[str, str, ast.Call, str | None]]:
+    """Yield every `(event, handler, call, library_endpoint)` binding `observe` makes.
+
+    `library_endpoint` is the endpoint key of the relation library the event
+    comes off (see `_library_endpoint`), or None for the charm's own events
+    and anything unresolved.
 
     The accumulation half of `_detect_ast_observe_shared_handler`: direct
     `observe()` calls, calls through a local alias of
@@ -526,7 +696,7 @@ def iter_observe_bindings(
         direct_event = _event_name(first_arg, relation_names)
         if direct_event is not None:
             if not direct_event.endswith(exclude_suffixes):
-                yield direct_event, handler, node
+                yield direct_event, handler, node, _library_endpoint(first_arg, ctx, cls, node)
             continue
         if not isinstance(first_arg, ast.Name):
             continue
@@ -538,7 +708,22 @@ def iter_observe_bindings(
             if ev is None or ev.endswith(_LOOP_ACTION_SUFFIX):
                 continue
             if not ev.endswith(exclude_suffixes):
-                yield ev, handler, node
+                yield ev, handler, node, _library_endpoint(element, ctx, cls, node)
+
+
+def record_library_endpoint(
+    endpoints: dict[str, str | None], event: str, endpoint: str | None
+) -> None:
+    """Fold one binding's library endpoint into a handler's `{event: endpoint}`.
+
+    Event names are not qualified by their source, so one name can reach a
+    handler from two places (`self.on.x` and `self.lib.on.x`). It then keeps
+    a library endpoint only if every binding of that name agrees on it.
+    """
+    if event in endpoints and endpoints[event] != endpoint:
+        endpoints[event] = None
+    else:
+        endpoints[event] = endpoint
 
 
 def _detect_ast_observe_shared_handler(src: SourceFile, cfg: dict) -> Iterator[ast.Call]:
@@ -592,14 +777,16 @@ def _detect_ast_observe_shared_handler(src: SourceFile, cfg: dict) -> Iterator[a
 
     per_handler_events: dict[str, set[str]] = {}
     per_handler_calls: dict[str, list[ast.Call]] = {}
-    for event, handler, call in iter_observe_bindings(src, ctx, exclude_suffixes):
+    per_handler_libs: dict[str, dict[str, str | None]] = {}
+    for event, handler, call, endpoint in iter_observe_bindings(src, ctx, exclude_suffixes):
         per_handler_events.setdefault(handler, set()).add(event)
         per_handler_calls.setdefault(handler, []).append(call)
+        record_library_endpoint(per_handler_libs.setdefault(handler, {}), event, endpoint)
 
     for handler, events in per_handler_events.items():
         if len(events) < min_events:
             continue
-        if _is_relation_scoped_binding(events):
+        if _is_relation_scoped_binding(events, per_handler_libs[handler]):
             continue
         if _is_symmetric_resource_fanout(events):
             continue
