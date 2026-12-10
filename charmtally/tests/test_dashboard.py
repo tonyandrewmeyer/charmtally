@@ -10,6 +10,7 @@ from ..catalogue import Detector, Feature
 from ..dashboard import (
     _evidence_index,
     _feature_definition_lines,
+    _integration_view,
     _note_paragraphs,
     _ops_cohort,
     _ops_cohort_order,
@@ -609,3 +610,113 @@ def test_evidence_index_is_embedded_and_escaped() -> None:
     blob = html.split('id="charm-evidence-data">', 1)[1].split("</script>", 1)[0]
     assert "<b>" not in blob
     assert json.loads(blob)["paths"] == ["src/</script><b>.py"]
+
+
+# ── integrations view (iface.*) ──────────────────────────────────────────────
+
+_IFACE = [
+    "iface.ingress",
+    "iface.metrics",
+    "iface.logs",
+    "iface.dashboards",
+    "iface.tracing",
+    "iface.tls",
+    "iface.object-storage",
+    "iface.identity",
+]
+
+
+def _iface_charm(name: str, cells: dict[str, str], **meta) -> dict:
+    """A charm whose iface.* records are `present`, `gap` or `na` per `cells`."""
+    feats: dict[str, dict] = {}
+    for f in _IFACE:
+        state = cells.get(f, "na")
+        feats[f] = {
+            "present": state == "present",
+            "evidence": [],
+            "score": {"present": "present", "gap": "worth-considering"}.get(
+                state, "not-applicable"
+            ),
+            "rationale": "" if state == "present" else f"why {f} {state}",
+        }
+    feats["__meta__"] = {**_empty_meta(), **meta}
+    return {"name": name, "team": "team-a", "repo_url": f"https://x/{name}", "features": feats}
+
+
+def test_integration_view_absent_before_any_iface_reading() -> None:
+    feats = [_feature("ops.x")]
+    charms = {"a": _charm("a", present_features=set(), all_features=["ops.x"])}
+    assert _integration_view(list(charms.values())) is None
+    assert 'id="iface-view"' not in render(charms, feats)
+
+
+def test_integration_view_rows_cells_and_totals() -> None:
+    charms = [
+        _iface_charm(
+            "web", {"iface.ingress": "present", "iface.tracing": "gap"}, has_containers=True
+        ),
+        _iface_charm("tool", {}),  # nothing present, nothing missing: no row
+        _iface_charm("old", {"iface.ingress": "gap"}, is_reactive=True),
+    ]
+    view = _integration_view(charms)
+    assert view is not None
+    assert [r["name"] for r in view["rows"]] == ["web"]
+    row = view["rows"][0]
+    assert row["shape"] == "k8s"
+    assert row["gaps"] == ["tracing"]
+    assert row["gap_tokens"] == "tracing"
+    assert row["has_tokens"] == "ingress"
+    states = {c["feature"]: c["state"] for c in row["cells"]}
+    assert states["iface.ingress"] == "present"
+    assert states["iface.tracing"] == "gap"
+    assert states["iface.tls"] == "na"
+    totals = {t["label"]: t for t in view["totals"]}
+    assert totals["tracing"]["gap"] == 1
+    assert totals["ingress"]["present"] == 1
+    assert view["with_gaps"] == 1
+
+
+def test_integration_view_interns_rationales() -> None:
+    charms = [
+        _iface_charm(n, {"iface.ingress": "present", "iface.tracing": "gap"})
+        for n in ("a", "b", "c")
+    ]
+    view = _integration_view(charms)
+    assert view is not None
+    assert view["notes"].count("why iface.tracing gap") == 1
+    notes = [c["note"] for r in view["rows"] for c in r["cells"] if c["state"] == "gap"]
+    assert len(set(notes)) == 1
+    present = [c["note"] for r in view["rows"] for c in r["cells"] if c["state"] == "present"]
+    assert present == [None, None, None]
+
+
+def test_integration_view_rows_with_gaps_sort_first() -> None:
+    charms = [
+        _iface_charm("aaa", {"iface.ingress": "present"}),
+        _iface_charm("zzz", {"iface.ingress": "gap", "iface.tls": "gap"}),
+    ]
+    view = _integration_view(charms)
+    assert view is not None
+    assert [r["name"] for r in view["rows"]] == ["zzz", "aaa"]
+
+
+def test_integration_view_renders_filterable_rows() -> None:
+    feats = [_feature(f) for f in _IFACE]
+    charms = {
+        "web": _iface_charm(
+            "web", {"iface.ingress": "present", "iface.tracing": "gap"}, has_containers=True
+        )
+    }
+    html = render(charms, feats)
+    assert 'id="iface-view"' in html
+    assert 'href="#iface-view"' in html
+    assert 'data-gaps="tracing"' in html
+    assert 'data-has="ingress"' in html
+    assert 'id="iface-notes"' in html
+    assert "why iface.tracing gap" in html
+    # The "missing" filter offers exactly the six features scoring can call a gap.
+    bar = html[
+        html.index('data-multi="gaps"') : html.index("</div>", html.index('data-multi="gaps"'))
+    ]
+    assert bar.count("<button") == 6
+    assert "identity" not in bar

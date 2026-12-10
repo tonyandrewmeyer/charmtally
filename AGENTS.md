@@ -140,6 +140,10 @@ rocks.csv ─────────────────► scan-rocks ─�
   `is_workload_less`, which labels every machine charm workload-less. The
   charm on the other end (Prometheus for metrics, traefik for ingress) and
   subordinates are not-applicable; TLS is not-applicable behind ingress.
+  The dashboard's Integrations section (`dashboard._integration_view`)
+  renders them as a charm × integration grid; it is omitted until a scan
+  carries an `iface.*` reading, and its cell tooltips are interned into one
+  `#iface-notes` JSON list (a few thousand cells, a few dozen rationales).
 - `charmtally/layout.py` — where a charm's integration tests are, which is
   not always under its root. Three layouts: `tests/integration/*.py` beside
   `src/`; a monorepo's one shared `tests/integration/` at the repo root (or

@@ -22,6 +22,10 @@
   .gap { color: var(--c-negative); font-weight: 550; }
   .worth { color: var(--c-caution); }
   .ok { color: var(--c-positive); }
+  .muted { color: var(--c-text-faint); }
+  #iface-table td.c { text-align: center; white-space: nowrap; }
+  table.iface-totals { width: auto; margin-bottom: 1em; }
+  table.iface-totals th[scope="row"] { text-align: left; font-weight: 400; }
   .lib-ops { color: var(--c-information); }
   .lib-pebble { color: #063; }
   .lib-jubilant { color: #630; }
@@ -190,6 +194,7 @@
   <a href="#feature-view">Feature view</a>
   <a href="#charm-view">Charm view</a>
   <a href="#team-view">Team view</a>
+  {% if integrations %}<a href="#iface-view">Integrations</a>{% endif %}
   {% if pairs %}<a href="#pairs-view">Pairs</a>{% endif %}
 </nav>
 
@@ -478,6 +483,93 @@
 </table>
 <p class="empty-state" data-empty-for="charm-table" hidden>No charms match these filters.</p>
 
+{% if integrations %}
+<h2 id="iface-view">Standard integrations</h2>
+<p class="meta" style="margin-top:-.5em">
+  Which of the integrations an operator expects around a workload each charm
+  offers, read from its packed metadata. <span class="ok">✓</span> present;
+  <span class="worth">missing</span> where scoring says it would make sense
+  (a charm with a container, or a machine charm that opens a port, and not
+  the other end of the integration); – not applicable. Hover a cell for the
+  reason. TLS counts as covered behind ingress. Object storage and identity
+  are shown, never called missing: not every workload wants them.
+  {{ integrations.rows|length }} charms listed, {{ integrations.with_gaps }}
+  missing at least one.
+</p>
+
+<table class="iface-totals">
+  <thead>
+    <tr><th></th>{% for t in integrations.totals %}<th>{{ t.label }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">present</th>{% for t in integrations.totals %}<td class="num ok">{{ t.present }}</td>{% endfor %}</tr>
+    <tr><th scope="row">missing</th>{% for t in integrations.totals %}<td class="num{% if t.gap %} worth{% endif %}">{{ t.gap }}</td>{% endfor %}</tr>
+    <tr><th scope="row">n/a</th>{% for t in integrations.totals %}<td class="num">{{ t.na }}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+
+<div class="filters" data-filter-bar="iface-table">
+  <span class="label">Shape:</span>
+  <div class="group" data-single="shape">
+    <button class="active" data-value="">any</button>
+    <button data-value="k8s">k8s</button>
+    <button data-value="machine">machine</button>
+  </div>
+  <span class="label">Missing:</span>
+  <div class="group" data-multi="gaps" data-match="all"
+       title="Charms missing every picked integration">
+    {% for c in integrations.gap_columns %}<button data-value="{{ c.label|replace(' ', '-')|lower }}">{{ c.label }}</button>{% endfor %}
+  </div>
+  <div class="group" data-single="status">
+    <button class="active" data-value="">any</button>
+    <button data-value="gaps">missing something</button>
+    <button data-value="complete">nothing missing</button>
+  </div>
+  <select data-select="team" data-exact title="Filter by owning team">
+    <option value="">every team</option>
+    {% for t in facets.teams %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+  </select>
+  <input type="search" data-search-input placeholder="search charm / team…"
+         title="Terms are ANDed. Prefix with - to exclude, use charm: team: has: or missing: to target a field."
+         autocomplete="off">
+  <button type="button" class="clear-all" data-clear>clear</button>
+  <span class="visible-count" data-count></span>
+</div>
+
+<table id="iface-table">
+  <thead>
+    <tr>
+      <th data-sort="text">Charm</th>
+      <th data-sort="text">Team</th>
+      <th data-sort="text">Shape</th>
+      <th data-sort="num">Missing</th>
+      {% for c in integrations.columns %}<th data-sort="text" title="{{ c.feature }}">{{ c.label }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+  {%- for r in integrations.rows %}
+    <tr data-name="{{ r.name|lower }}" data-team="{{ r.team }}" data-shape="{{ r.shape }}" data-status="{{ 'gaps' if r.gaps else 'complete' }}" data-gaps="{{ r.gap_tokens }}" data-has="{{ r.has_tokens }}" data-search="{{ (r.name + ' ' + r.team)|lower }}">
+      {#- Kept tight: this table is a few hundred rows of a dozen cells. -#}
+      <td><a href="{{ r.repo_url }}">{{ r.name }}</a></td>
+      {#- -#}<td><a class="xlink" href="?iface.team={{ r.team|urlencode }}#iface-view">{{ r.team }}</a></td>
+      {#- -#}<td>{{ r.shape }}</td>
+      {#- -#}<td class="num{% if r.gaps %} worth{% endif %}">{{ r.gaps|length }}</td>
+      {%- for cell in r.cells -%}
+        {% if cell.state == 'present' -%}
+          <td class="c ok">✓</td>
+        {%- else -%}
+          <td class="c {{ 'worth' if cell.state == 'gap' else 'muted' }}"{% if cell.note is not none %} data-n="{{ cell.note }}"{% endif %}>{{ 'missing' if cell.state == 'gap' else '–' }}</td>
+        {%- endif %}
+      {%- endfor -%}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="empty-state" data-empty-for="iface-table" hidden>No charms match these filters.</p>
+{# Each scoring rationale once; a cell's data-n indexes into it (`dashboard._integration_view`). #}
+<script type="application/json" id="iface-notes">{{ integrations.notes|tojson }}</script>
+{% endif %}
+
 <h2 id="team-view">By team</h2>
 <p class="meta" style="margin-top:-.5em">
   Aggregates per team. Rows sorted by total clear-gap count (most to least).
@@ -635,6 +727,7 @@
     },
     feature: {feature: 'name', name: 'name', lib: 'library', library: 'library'},
     team: {team: 'team', gap: 'gaps'},
+    iface: {charm: 'name', name: 'name', team: 'team', has: 'has', missing: 'gaps'},
   };
   const FEATURE_MODES = ['has', 'lacks', 'gap'];
 
@@ -1005,6 +1098,16 @@
 
     syncers.push(readUrl);
     readUrl();
+  }
+
+  // The integrations grid's tooltips, interned (`dashboard._integration_view`):
+  // set before the bars run so a filtered-out row has its titles too.
+  const ifaceNotes = document.getElementById('iface-notes');
+  if (ifaceNotes) {
+    const notes = JSON.parse(ifaceNotes.textContent);
+    document.querySelectorAll('#iface-table td[data-n]').forEach(function (td) {
+      td.title = notes[Number(td.dataset.n)] || '';
+    });
   }
 
   document.querySelectorAll('[data-filter-bar]').forEach(setupBar);
