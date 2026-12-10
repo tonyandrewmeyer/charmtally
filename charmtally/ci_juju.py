@@ -29,14 +29,19 @@ What is evaluated:
   file it reads. Spread's `environment:` blocks carry the last as a variant
   list (`CONCIERGE_JUJU_CHANNEL/juju36: 3.6/stable`), so every `spread.yaml`
   in the repo — a monorepo keeps one per sub-charm — is read for it too, as
-  is charm-ci's `CONCIERGE`, which names the config file.
+  is charm-ci's `CONCIERGE`, which names the config file. A spread.yaml that
+  takes the channel from the host (`$(HOST: echo ${CONCIERGE_JUJU_CHANNEL:-X})`)
+  reads as X, plus whatever a workflow step running spread sets it to. A
+  config file the script itself writes from a heredoc is read as written.
+* `fromJSON(x)` as a whole matrix or one axis of it, when `x` is known — a
+  caller's literal `'["3.6/stable", "4/stable"]'` bound to an input.
 * `$GITHUB_OUTPUT` written from bash, through an `if` / `elif` / `else`
   evaluator that knows `-n`, `-z`, `==` and `!=` over quoted strings and
   `$VAR` / `${VAR#prefix}`. That is the whole of what observability's shared
   workflow uses to pick a channel from the branch name.
 
 What is not, and how it reads: an expression this cannot evaluate —
-`vars.JUJU_VERSION`, `fromJSON(...)`, a ternary — leaves its install
+`vars.JUJU_VERSION`, `fromJSON` of a job output, a ternary — leaves its install
 *unresolved*, never guessed; an install that names no channel at all is
 *unpinned*, since it gets whatever `latest/stable` was that day, which no
 snapshot can recover. A bash condition this cannot evaluate keeps every
@@ -56,6 +61,7 @@ from __future__ import annotations
 
 import contextlib
 import itertools
+import json
 import os
 import re
 import subprocess
@@ -122,6 +128,10 @@ class Repo:
 
     def read(self, path: str) -> str | None:
         path = path.lstrip("./") if path.startswith("./") else path
+        if path.startswith("/"):
+            # `/tmp/concierge.yaml` is a file a CI step writes, not one in
+            # the repo; joined onto the checkout it would read this machine's.
+            return None
         if self.root is not None:
             target = self.root / path
             try:
@@ -162,7 +172,7 @@ _EXPR_RE = re.compile(r"\$\{\{\s*(.*?)\s*\}\}", re.DOTALL)
 _PATH_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*|\['[^']+'\])*$")
 
 
-#: Marks a value this evaluator cannot know — `vars.*`, `fromJSON(...)`, an
+#: Marks a value this evaluator cannot know — `vars.*`, `fromJSON` of an output, an
 #: output it could not compute. Carried through substitution rather than
 #: raised, so an unknown that never reaches a Juju install costs nothing, and
 #: one that does reaches it visibly: `Install.unresolved` names it.
@@ -242,6 +252,31 @@ def _evaluate(expr: str, ctx: dict) -> list[str]:
             # is each live alternative, or the rest of the chain for the others.
             return truthy + [v for v in _evaluate("||".join(rest), ctx) if v not in truthy]
     return [""]
+
+
+_FROM_JSON_RE = re.compile(r"^\s*\$\{\{\s*fromjson\((?P<arg>.*)\)\s*\}\}\s*$", re.I | re.S)
+
+
+def from_json(text: str, ctx: dict) -> list[object] | None:
+    """Parse a whole-string `${{ fromJSON(x) }}`, one value per alternative of `x`.
+
+    None unless `x` is fully known: `fromJSON(inputs.juju-channels)` bound to
+    a caller's literal `'["3.6/stable", "4/stable"]'` is as plain as a YAML
+    list, but `fromJSON(needs.collect.outputs.tests)` is an output this
+    evaluator did not compute, and stays unknown.
+    """
+    match = _FROM_JSON_RE.match(text)
+    if match is None:
+        return None
+    out: list[object] = []
+    for value in _evaluate(match["arg"].strip(), ctx):
+        if is_unknown(value):
+            return None
+        try:
+            out.append(json.loads(value))
+        except ValueError:
+            return None
+    return out
 
 
 def substitute(text: str, ctx: dict) -> list[str]:
@@ -378,6 +413,39 @@ _CHANNEL_ARG_RE = re.compile(r"--channel(?:=|\s+)" + _VALUE)
 _CONCIERGE_RE = re.compile(r"\bconcierge\s+prepare\b(?P<args>[^\n;&|]*)")
 _JUJU_CHANNEL_ARG_RE = re.compile(r"--juju-channel(?:=|\s+)" + _VALUE)
 _CONFIG_ARG_RE = re.compile(r"(?:-c|--config)(?:=|\s+)(?P<value>\S+)")
+_HEREDOC_RE = re.compile(r"<<-?\s*(?P<q>['\"]?)(?P<tag>[A-Za-z_][A-Za-z0-9_]*)(?P=q)")
+_HEREDOC_TARGET_RE = re.compile(r"(?:>|\btee\s+(?:-a\s+)?)\s*(?P<path>[^\s<>;&|]+)")
+#: A command that runs spread itself (`spread -list`, `~/go/bin/spread -vv ...`),
+#: not a line that mentions it (`# run for each spread job`).
+_SPREAD_RUN_RE = re.compile(r"(?:^|[;&|(]|\bsudo(?:\s+-\S+)*)\s*(?:\S*/)?spread(?:\s|$)")
+
+
+def _heredocs(script: str) -> dict[str, str]:
+    """Files a script writes from a heredoc (`cat << EOF > /tmp/concierge.yaml`), by path.
+
+    identity-team's shared integration workflow writes Concierge's config this
+    way, with the channel substituted into it, then runs `concierge prepare -c`
+    on the file it wrote. A body is kept as written: the one shell variable
+    that matters, the channel, is expanded where it is read.
+    """
+    files: dict[str, str] = {}
+    lines = script.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        doc = _HEREDOC_RE.search(line)
+        if doc is None:
+            continue
+        body: list[str] = []
+        while index < len(lines) and lines[index].strip() != doc["tag"]:
+            body.append(lines[index])
+            index += 1
+        index += 1
+        target = _HEREDOC_TARGET_RE.search(line[: doc.start()] + " " + line[doc.end() :])
+        if target:
+            files[target["path"].strip("'\"")] = "\n".join(body) + "\n"
+    return files
 
 
 # ── what a reading is made of ───────────────────────────────────────────────
@@ -423,6 +491,9 @@ class _Walk:
     follow: bool
     installs: list[Install] = field(default_factory=list)
     seen: set[tuple] = field(default_factory=set)
+    #: `CONCIERGE_JUJU_CHANNEL` set on a step that runs spread, as
+    #: (entry, cite, channel, via): installs only if a spread.yaml passes it on.
+    spread_host: list[tuple[str, str | None, str, tuple[str, ...]]] = field(default_factory=list)
 
     def add(
         self,
@@ -463,6 +534,7 @@ def _shell_value(raw: str, env: dict[str, list[str]]) -> str | None:
 def _scan_script(walk: _Walk, script: str, env: dict[str, list[str]], at: _Where) -> None:
     """Record the Juju installs one shell script makes."""
     env = dict(env)
+    written = _heredocs(script)
     for line in script.splitlines():
         assign = _ASSIGN_RE.match(line)
         if assign:
@@ -488,11 +560,26 @@ def _scan_script(walk: _Walk, script: str, env: dict[str, list[str]], at: _Where
                 # "${args[@]}"`) are not on the prepare line; any the script
                 # sets are what it passes.
                 args = " ".join(m.group(0) for m in _JUJU_CHANNEL_ARG_RE.finditer(script)) or args
-            _concierge(walk, args, env, at)
+            _concierge(walk, args, env, at, written)
+        if _SPREAD_RUN_RE.search(line) and "CONCIERGE_JUJU_CHANNEL" in env:
+            # Reaches the spread job only through a `$(HOST: ...)` passthrough
+            # in its spread.yaml, which is read after the workflows: park it.
+            for value in env["CONCIERGE_JUJU_CHANNEL"] or [""]:
+                if value:  # empty: spread.yaml's own default applies
+                    walk.spread_host.append((at.entry, at.cite, value, at.via))
 
 
-def _concierge(walk: _Walk, args: str, env: dict[str, list[str]], at: _Where) -> None:
-    """Record what `concierge prepare` installs: flag, then env, then config file."""
+def _concierge(
+    walk: _Walk,
+    args: str,
+    env: dict[str, list[str]],
+    at: _Where,
+    written: dict[str, str] | None = None,
+) -> None:
+    """Record what `concierge prepare` installs: flag, then env, then config file.
+
+    The config file is the one the script wrote, if it wrote it, else the repo's.
+    """
     flags = list(_JUJU_CHANNEL_ARG_RE.finditer(args))
     for flag in flags:
         value = _shell_value(flag["value"], env)
@@ -510,6 +597,20 @@ def _concierge(walk: _Walk, args: str, env: dict[str, list[str]], at: _Where) ->
             return
     config = _CONFIG_ARG_RE.search(args)
     name = config["value"].strip("'\"") if config else "concierge.yaml"
+    if written and name in written:
+        # Unknowns elsewhere in the file (`enable: ${{ inputs.x == 'k8s' }}`)
+        # must not stop it parsing; `describe` makes them plain text.
+        doc = _load(describe(written[name]))
+        juju = doc.get("juju") if doc else None
+        channel = _str(juju.get("channel")) if isinstance(juju, dict) else ""
+        if "$" in channel:
+            expanded = _shell_value(channel, env) if "${{" not in channel else None
+            if expanded is None:
+                walk.add(at.entry, at.cite, None, at.via, channel, "concierge")
+                return
+            channel = expanded
+        walk.add(at.entry, at.cite, channel or None, at.via, fallback="concierge")
+        return
     doc = _load(at.repo.read(name))
     juju = doc.get("juju") if doc else None
     channel = juju.get("channel") if isinstance(juju, dict) else None
@@ -530,9 +631,13 @@ def _matrix(spec: object, ctx: dict) -> list[dict]:
     if spec is None:
         return [{}]
     if isinstance(spec, str):
-        values = substitute(spec, ctx)
-        loaded = _load(values[0]) if len(values) == 1 and not is_unknown(values[0]) else None
-        if loaded is None:
+        parsed = from_json(spec, ctx)
+        if parsed is not None:
+            loaded = parsed[0] if len(parsed) == 1 else None
+        else:
+            values = substitute(spec, ctx)
+            loaded = _load(values[0]) if len(values) == 1 and not is_unknown(values[0]) else None
+        if not isinstance(loaded, dict):
             return [Opaque()]
         spec = loaded
     if not isinstance(spec, dict):
@@ -541,6 +646,17 @@ def _matrix(spec: object, ctx: dict) -> list[dict]:
     for key, values in spec.items():
         if key in ("include", "exclude"):
             continue
+        if isinstance(values, str):
+            # identity-team: `juju-channel: ${{ fromJson(inputs.juju-channels) }}`.
+            # Every alternative binding contributes its list to the one axis.
+            parsed = from_json(values, ctx)
+            lists = [v for v in parsed or () if isinstance(v, list)]
+            if parsed is None or len(lists) != len(parsed):
+                return [Opaque()]
+            values = []
+            for item in itertools.chain.from_iterable(lists):
+                if item not in values:
+                    values.append(item)
         if not isinstance(values, list):
             return [Opaque()]
         axes[str(key)] = values
@@ -784,6 +900,10 @@ _SPREAD_KEY_RE = re.compile(r"^CONCIERGE_JUJU_CHANNEL(?:/.*)?$")
 _SPREAD_CONFIG_RE = re.compile(r"^CONCIERGE(?:/.*)?$")
 # charm-ci writes `CONCIERGE: '$(HOST: echo "${CONCIERGE:-concierge.yaml}")'`.
 _HOST_DEFAULT_RE = re.compile(r"\$\{CONCIERGE:-([^}]+)\}")
+# data-platform's `CONCIERGE_JUJU_CHANNEL: "$(HOST: echo ${CONCIERGE_JUJU_CHANNEL:-3.6/stable})"`.
+_HOST_CHANNEL_RE = re.compile(
+    r"^\$\(HOST:\s*echo\s+[\"']?\$\{?CONCIERGE_JUJU_CHANNEL(?::-(?P<default>[^}\"']+))?\}?[\"']?\s*\)$"
+)
 
 
 def _spread_files(repo_root: Path) -> list[str]:
@@ -809,7 +929,7 @@ def _spread_files(repo_root: Path) -> list[str]:
     return sorted(found, key=lambda rel: (rel.count("/"), rel))
 
 
-def _spread(walk: _Walk, text: str, entry: str, repo: Repo) -> None:
+def _spread(walk: _Walk, text: str, entry: str, repo: Repo) -> bool:
     """Read the Juju channels a `spread.yaml` sets for Concierge.
 
     Spread expands `KEY/variant: value` into one job per variant, so every
@@ -823,23 +943,35 @@ def _spread(walk: _Walk, text: str, entry: str, repo: Repo) -> None:
     config file, `concierge.yaml` when unset, and the channel is that file's.
     Spread runs from the directory its `spread.yaml` is in, so `repo` is
     rooted there and the config file is read beside it.
+
+    `CONCIERGE_JUJU_CHANNEL: "$(HOST: echo ${CONCIERGE_JUJU_CHANNEL:-X})"`
+    takes the channel from whoever runs spread, X when they set none: X is
+    recorded here, and the return value says the file passes the variable
+    through, so a workflow step's own value reaches the jobs too.
     """
     doc = _load(text)
     if doc is None:
-        return
+        return False
     channels: list[str] = []
+    passthrough = False
     configs: list[str] = []
     opcli: list[bool] = []
     scripts: list[str] = []
 
     def visit(node: object) -> None:
+        nonlocal passthrough
         if isinstance(node, dict):
             for key, value in node.items():
                 if key == "environment" and isinstance(value, dict):
                     for name, raw in value.items():
                         value = _str(raw).strip("'\"")
+                        host = _HOST_CHANNEL_RE.match(value)
                         if _SPREAD_KEY_RE.match(str(name)) and "$" not in value:
                             channels.append(value)
+                        elif _SPREAD_KEY_RE.match(str(name)) and host:
+                            passthrough = True
+                            if host["default"]:
+                                channels.append(host["default"])
                         elif _SPREAD_CONFIG_RE.match(str(name)):
                             default = _HOST_DEFAULT_RE.search(value)
                             if "$" not in value or default:
@@ -868,6 +1000,7 @@ def _spread(walk: _Walk, text: str, entry: str, repo: Repo) -> None:
             channel = juju.get("channel") if isinstance(juju, dict) else None
             cite = name if configs else "integration-test"
             walk.add(entry, cite, _str(channel) or None, (name,))
+    return passthrough
 
 
 # ── zuul ────────────────────────────────────────────────────────────────────
@@ -1203,8 +1336,12 @@ def _read(repo_root: Path, *, follow: bool, branch: str | None) -> list[Install]
         entry = path.relative_to(repo_root).as_posix()
         inputs = _trigger_inputs(doc, "workflow_dispatch")
         _run_workflow(walk, doc, entry, inputs, _Where(local, entry), MAX_DEPTH)
+    passthrough = False
     for rel in _spread_files(repo_root):
         here = Repo(root=(repo_root / rel).parent)
-        _spread(walk, local.read(rel) or "", rel, here)
+        passthrough |= _spread(walk, local.read(rel) or "", rel, here)
+    if passthrough:
+        for entry, cite, channel, via in walk.spread_host:
+            walk.add(entry, cite, channel, via, fallback="spread")
     _zuul(walk, repo_root)
     return walk.installs

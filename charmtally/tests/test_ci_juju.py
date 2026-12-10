@@ -551,3 +551,111 @@ def test_a_zuul_job_falls_back_to_its_roles_default(tmp_path: Path) -> None:
             ("openstack-charmers/zosci-config@master:roles/juju-setup/defaults/main.yaml",),
         )
     ]
+
+
+_IDENTITY_CALLEE = """\
+on:
+  workflow_call:
+    inputs:
+      juju-channels: {type: string, default: '["3.6/stable"]'}
+jobs:
+  t:
+    strategy:
+      matrix:
+        juju-channel: ${{ fromJson(inputs.juju-channels) }}
+    steps:
+      - run: |
+          cat << EOF > /tmp/concierge.yaml
+          juju:
+            channel: ${{ matrix.juju-channel }}
+          providers:
+            k8s:
+              enable: ${{ inputs.k8s-distribution == 'k8s' }}
+          EOF
+          sudo concierge prepare --trace -c /tmp/concierge.yaml
+"""
+
+
+def test_a_matrix_axis_from_json_of_a_callers_literal(tmp_path: Path) -> None:
+    """identity-team: callers pass `juju-channels: '["3.6/stable", "4/stable"]'`."""
+    caller = """\
+on: pull_request
+jobs:
+  it:
+    uses: ./.github/workflows/integration.yaml
+    with:
+      juju-channels: '["3.6/stable", "4/stable"]'
+"""
+    files = {
+        ".github/workflows/ci.yaml": caller,
+        ".github/workflows/integration.yaml": _IDENTITY_CALLEE,
+    }
+    assert _channels(_read(tmp_path, files)) == ["3.6/stable", "4/stable"]
+
+
+def test_a_matrix_axis_from_json_falls_back_to_the_callees_default(tmp_path: Path) -> None:
+    caller = "on: pull_request\njobs:\n  it:\n    uses: ./.github/workflows/integration.yaml\n"
+    files = {
+        ".github/workflows/ci.yaml": caller,
+        ".github/workflows/integration.yaml": _IDENTITY_CALLEE,
+    }
+    assert _channels(_read(tmp_path, files)) == ["3.6/stable"]
+
+
+def test_a_matrix_axis_from_json_of_an_output_stays_unknown(tmp_path: Path) -> None:
+    wf = """\
+on: push
+jobs:
+  t:
+    strategy:
+      matrix:
+        juju: ${{ fromJSON(needs.pick.outputs.channels) }}
+    steps:
+      - run: sudo snap install juju --channel=${{ matrix.juju }}
+"""
+    installs = _read(tmp_path, {".github/workflows/ci.yaml": wf})
+    assert _channels(installs) == [None]
+    assert installs[0].unresolved == "${{ matrix.juju }}"
+
+
+def test_a_concierge_config_written_elsewhere_is_not_the_repos(tmp_path: Path) -> None:
+    """`-c /tmp/x.yaml` with no heredoc writing it is not read off the scanning machine."""
+    outside = tmp_path / "outside.yaml"
+    outside.write_text("juju:\n  channel: 3.6/stable\n")
+    wf = f"on: push\njobs:\n  t:\n    steps:\n      - run: concierge prepare -c {outside}\n"
+    assert _channels(_read(tmp_path, {".github/workflows/ci.yaml": wf})) == [None]
+
+
+_HOST_SPREAD = """\
+environment:
+  CONCIERGE_JUJU_CHANNEL: "$(HOST: echo ${CONCIERGE_JUJU_CHANNEL:-3.6/stable})"
+prepare: |
+  # concierge prepare needs to run for each spread job
+  concierge prepare --trace
+"""
+_SPREAD_STEP = """\
+on: schedule
+jobs:
+  t:
+    steps:
+      - run: ~/go/bin/spread -vv 'github-ci:'
+        env:
+          CONCIERGE_JUJU_CHANNEL: 4.1/edge
+"""
+
+
+def test_spread_passes_the_hosts_channel_through(tmp_path: Path) -> None:
+    """charmed-etcd-operator: a weekly workflow runs spread with 4.1/edge set."""
+    files = {"spread.yaml": _HOST_SPREAD, ".github/workflows/juju4.yaml": _SPREAD_STEP}
+    installs = _read(tmp_path, files)
+    assert [(i.path, i.channel) for i in installs] == [
+        ("spread.yaml", "3.6/stable"),
+        (".github/workflows/juju4.yaml", "4.1/edge"),
+    ]
+
+
+def test_a_spread_step_channel_needs_a_passthrough(tmp_path: Path) -> None:
+    """Spread hands a job only the host variables its spread.yaml asks for."""
+    spread = "environment:\n  CONCIERGE_JUJU_CHANNEL/juju36: 3.6/stable\n"
+    files = {"spread.yaml": spread, ".github/workflows/juju4.yaml": _SPREAD_STEP}
+    assert _channels(_read(tmp_path, files)) == ["3.6/stable"]
