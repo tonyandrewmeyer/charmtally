@@ -414,6 +414,101 @@ def _ceiling_state(ceiling: _ceilings.Ceiling | None) -> str:
     return "unknown" if ceiling.unresolved else "none"
 
 
+# The integrations view's columns: the `iface.*` features, in the order a
+# reader asks about them, with the header each one gets. The first six are
+# the ones scoring can call a gap; the last two are descriptive (see
+# `scoring._score_iface`), so a cell there is only ever present or blank.
+_IFACE_COLUMNS = (
+    ("iface.ingress", "ingress"),
+    ("iface.metrics", "metrics"),
+    ("iface.logs", "logs"),
+    ("iface.dashboards", "dashboards"),
+    ("iface.tracing", "tracing"),
+    ("iface.tls", "TLS"),
+    ("iface.object-storage", "object storage"),
+    ("iface.identity", "identity"),
+)
+_IFACE_GAP_COLUMNS = 6
+
+
+def _integration_view(charms: list[dict]) -> dict[str, Any] | None:
+    """Build the integrations grid: one row per charm, one cell per `iface.*` feature.
+
+    Returns None when no charm carries any `iface.*` reading, which is every
+    scan from before the features existed, so the page leaves the section
+    out rather than rendering a grid of blanks. Reactive and legacy-classic
+    charms are left out, as are charms where every cell is not-applicable
+    and nothing is present: a charm with no visible workload has no row to
+    read, and listing a few hundred of them would bury the ones that do.
+
+    A cell is `present`, `gap` (scored worth-considering), or `na`. Its
+    tooltip is the scoring rationale, but the grid is a few thousand cells
+    drawing on a few dozen distinct rationales, so they are interned: the
+    view's `notes` list holds each once and a cell carries its index in
+    `note` (None for a present cell, whose column header says it all).
+    """
+    columns = [{"feature": f, "label": label} for f, label in _IFACE_COLUMNS]
+    if not any(f in c["features"] for c in charms for f, _ in _IFACE_COLUMNS):
+        return None
+    rows: list[dict[str, Any]] = []
+    totals = {f: {"present": 0, "gap": 0, "na": 0} for f, _ in _IFACE_COLUMNS}
+    notes: list[str] = []
+    note_ids: dict[str, int] = {}
+    for c in charms:
+        m = c["features"].get("__meta__", {})
+        if m.get("is_reactive") or m.get("is_legacy_classic"):
+            continue
+        cells: list[dict[str, Any]] = []
+        for f, label in _IFACE_COLUMNS:
+            rec = c["features"].get(f, {})
+            if rec.get("present"):
+                state = "present"
+            elif rec.get("score") in ("worth-considering", "clear-gap"):
+                state = "gap"
+            else:
+                state = "na"
+            text = "" if state == "present" else rec.get("rationale", "")
+            note = None
+            if text:
+                note = note_ids.get(text)
+                if note is None:
+                    note = note_ids[text] = len(notes)
+                    notes.append(text)
+            cells.append({"feature": f, "label": label, "state": state, "note": note})
+        if all(cell["state"] == "na" for cell in cells):
+            continue
+        for cell in cells:
+            totals[cell["feature"]][cell["state"]] += 1
+        gaps = [cell["label"] for cell in cells if cell["state"] == "gap"]
+        rows.append({
+            "name": c["name"],
+            "team": c.get("team", "") or "(no team)",
+            "repo_url": c["repo_url"],
+            "shape": "k8s" if m.get("has_containers") else "machine",
+            "cells": cells,
+            "gaps": gaps,
+            # Space-separated filter tokens; labels with a space ("object
+            # storage") are never gaps, but hyphenate anyway so a token is a word.
+            "gap_tokens": " ".join(g.replace(" ", "-").lower() for g in gaps),
+            "has_tokens": " ".join(
+                cell["label"].replace(" ", "-").lower()
+                for cell in cells
+                if cell["state"] == "present"
+            ),
+        })
+    rows.sort(key=lambda r: (-len(r["gaps"]), r["name"]))
+    return {
+        "notes": notes,
+        "columns": columns,
+        # The filter bar's "missing" buttons: the six features scoring can
+        # call a gap, always, so the bar keeps its shape week to week.
+        "gap_columns": columns[:_IFACE_GAP_COLUMNS],
+        "rows": rows,
+        "totals": [{"label": label, **totals[f]} for f, label in _IFACE_COLUMNS],
+        "with_gaps": sum(1 for r in rows if r["gaps"]),
+    }
+
+
 def render(
     results: dict,
     features: list,
@@ -820,6 +915,7 @@ def render(
     env = _environment()
     tmpl = env.get_template("dashboard.html.j2")
     return tmpl.render(
+        integrations=_integration_view(charms),
         charms=charms,
         features=features,
         feature_rows=feature_rows,
