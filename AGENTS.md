@@ -272,11 +272,14 @@ rarely written where it is used: `operator-workflows`' `integration_test.yaml`
 it, so following `uses:` with a regex reports all of them as testing on 2.9.
 `ci_juju` evaluates the workflows instead — matrices, `with:` over callee
 defaults, `env`, `needs`/`steps` outputs, composite actions, a small bash
-`if`/`elif` evaluator for `$GITHUB_OUTPUT`, and spread's
-`CONCIERGE_JUJU_CHANNEL/<variant>` from every `spread.yaml` in the repo (a
-monorepo keeps one per sub-charm) — and carries anything it cannot know
-(`vars.*`, `fromJSON`) as an unknown marker, so only an install that actually
-depends on one comes out unresolved. Unresolved and unpinned installs match
+`if`/`elif` evaluator for `$GITHUB_OUTPUT`, a Concierge config a script
+writes from a heredoc, and spread's `CONCIERGE_JUJU_CHANNEL/<variant>` (or its
+`$(HOST: ...)` passthrough, which a workflow step's env then feeds) from every
+`spread.yaml` in the repo (a monorepo keeps one per sub-charm) — and carries
+anything it cannot know (`vars.*`, `fromJSON` of a job output) as an unknown
+marker, so only an install that actually depends on one comes out unresolved.
+`fromJSON` of a known value — identity-team's callers pass
+`juju-channels: '["3.6/stable", "4/stable"]'` into a matrix — is parsed. Unresolved and unpinned installs match
 no version.
 
 The OpenStack charms run their zaza suites on **Zuul**, not Actions, so
