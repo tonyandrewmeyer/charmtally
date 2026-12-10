@@ -48,6 +48,7 @@ from ..detectors._ast import (
     _relation_prefix,
     build_observe_context,
     iter_observe_bindings,
+    record_library_endpoint,
 )
 
 if TYPE_CHECKING:
@@ -60,10 +61,10 @@ _DEFAULT_EXCLUDE_SUFFIXES = ("_error",)
 def bindings_in_file(
     src: SourceFile, exclude_suffixes: tuple[str, ...] = _DEFAULT_EXCLUDE_SUFFIXES
 ) -> dict[str, dict]:
-    """Return ``{handler: {"events": set[str], "lines": list[int]}}`` for one file.
+    """Return ``{handler: {"events", "lines", "library_endpoints"}}`` for one file.
 
     The detector's own accumulation, called rather than restated:
-    `iter_observe_bindings` yields every `(event, handler, call)` binding
+    `iter_observe_bindings` yields every `(event, handler, call, endpoint)` binding
     `_detect_ast_observe_shared_handler` counts, over the same per-file
     resolution tables `build_observe_context` gives the detector. All this
     adds is the reporting — the detector goes on to apply its cuts, and this
@@ -72,22 +73,31 @@ def bindings_in_file(
     """
     out: dict[str, dict] = {}
     ctx = build_observe_context(src)
-    for event, handler, call in iter_observe_bindings(src, ctx, exclude_suffixes):
-        rec = out.setdefault(handler, {"events": set(), "lines": []})
+    for event, handler, call, endpoint in iter_observe_bindings(src, ctx, exclude_suffixes):
+        rec = out.setdefault(handler, {"events": set(), "lines": [], "library_endpoints": {}})
         rec["events"].add(event)
         rec["lines"].append(call.lineno)
+        record_library_endpoint(rec["library_endpoints"], event, endpoint)
     return out
 
 
-def classify(events: set[str], min_events: int = _DEFAULT_MIN_EVENTS) -> dict:
+def classify(
+    events: set[str],
+    min_events: int = _DEFAULT_MIN_EVENTS,
+    library_endpoints: dict[str, str | None] | None = None,
+) -> dict:
     """Describe one binding's event set the way the detector's cuts see it."""
+    library_endpoints = library_endpoints or {}
     prefixes = {e: _relation_prefix(e) for e in events}
     lifecycle = sorted(e for e, p in prefixes.items() if p is not None)
-    unresolved = sorted(e for e, p in prefixes.items() if p is None)
-    endpoints = sorted({p for p in prefixes.values() if p is not None})
+    library = {
+        e: ep for e, p in prefixes.items() if p is None and (ep := library_endpoints.get(e))
+    }
+    unresolved = sorted(e for e, p in prefixes.items() if p is None and e not in library)
+    endpoints = sorted({p for p in prefixes.values() if p is not None} | set(library.values()))
     if len(events) < min_events:
         cut = "below-floor"
-    elif _is_relation_scoped_binding(events):
+    elif _is_relation_scoped_binding(events, library_endpoints):
         cut = "relation-scoped"
     elif _is_symmetric_resource_fanout(events):
         cut = "symmetric-fanout"
@@ -97,12 +107,15 @@ def classify(events: set[str], min_events: int = _DEFAULT_MIN_EVENTS) -> dict:
         cut = None
     return {
         "lifecycle": lifecycle,
+        # Events off a relation library's object, with the endpoint key
+        # `_library_endpoint` resolved for each (follow-up #18).
+        "library": dict(sorted(library.items())),
         "unresolved": unresolved,
         # `_relation_prefix` maps the bare `self.on[<unresolved key>].<event>`
         # form to "" (CALIBRATION #22 follow-up #7), so an endpoint list of
         # [""] means one *apparent* endpoint that may hide several relations.
         "endpoints": endpoints,
-        "crossing": bool(lifecycle and unresolved),
+        "crossing": bool((lifecycle or library) and unresolved),
         "qualifies": cut is None,
         "cut": cut,
     }
@@ -121,7 +134,7 @@ def scan_root(charm_root: Path, min_events: int, exclude_suffixes: tuple[str, ..
                 "line": min(rec["lines"]),
                 "handler": handler,
                 "events": sorted(rec["events"]),
-                **classify(rec["events"], min_events),
+                **classify(rec["events"], min_events, rec["library_endpoints"]),
             })
     return rows
 

@@ -344,8 +344,10 @@ per file.
 Anything derived from one file that several detectors want goes in
 `src.analysis`, keyed by whichever detector module owns it — `_ast`'s
 `build_observe_context` is the one that does, holding the parent map, the
-`framework.observe` aliases, the class-literal relation names and the
-loop-literal event lists. Those are facts about the file rather than about
+`framework.observe` aliases, the class-literal relation names, the
+loop-literal event lists, and which `self.<attr>` relation-library objects
+were built for which endpoint (follow-up #18: their events count as that
+relation's for cut #1, though their names carry no relation prefix). Those are facts about the file rather than about
 any pattern's config, which is why `tools/bindings.py` can ask for the same
 tables the `reconcile` detector uses instead of rebuilding them and drifting.
 

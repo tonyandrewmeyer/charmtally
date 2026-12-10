@@ -313,3 +313,38 @@ exceptions:
       because the `reconcile` false positive above takes it, and delta is the
       residual. Closes when follow-up #18 does.
     source: "CALIBRATION.md:3817 (#34); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
+
+  - slug: "livepatch-k8s-operator"
+    bucket: "reconcile"
+    ledger_verdict: "TP"
+    accepted: "2026-12-10"
+    reason: >-
+      Decided on purpose, pending a CALIBRATION.md round to record it. Rounds
+      30 and 45 called this reconcile because both qualifying bindings feed
+      `_update_workload_container_config`, the charm's central
+      reconfiguration method ("narrow trigger, full-resync callee"). Each
+      binding is one database relation's events, though: DatabaseRequires's
+      `database_created`/`endpoints_changed` plus that relation's
+      `relation_changed`. The follow-up #18 fix resolves library events to
+      their relation, so cut #1 now drops them, as it always dropped
+      pure-lifecycle single-relation bindings with the same callee. The
+      decision was that cut #1 reads the binding, not the callee. The
+      callee's shape is part-reconcile's question, and `part-reconcile`
+      only matches by method name, so this charm reads as delta. A
+      name-agnostic part-reconcile was tried and set aside: it moved 67 delta
+      charms and contradicted 9 "genuinely delta" rows.
+    source: "CALIBRATION.md:7165 (#45); follow-up #18 fix, src/charm.py:121-160 at repo_sha f57a1580"
+
+  - slug: "katib-operators/charms/katib-db-manager"
+    bucket: "reconcile"
+    ledger_verdict: "TP"
+    accepted: "2026-12-10"
+    reason: >-
+      Same decision as livepatch-k8s-operator above. `_on_relational_db_relation`
+      is bound to DatabaseRequires(self, relation_name="relational-db")'s
+      `database_created`/`endpoints_changed` and to that relation's own
+      `relation_changed`/`relation_joined`: one endpoint, so cut #1 drops it
+      now that library events resolve. Round 29's TP rested on the MLOps
+      `_on_event` "perform all required actions" callee, the part-reconcile
+      shape that `part-reconcile`'s name list does not cover.
+    source: "CALIBRATION.md:2630 (#29); follow-up #18 fix, src/charm.py:57 at repo_sha 7cac227f"

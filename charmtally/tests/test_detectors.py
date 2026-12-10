@@ -561,6 +561,86 @@ class C:
     assert len(ev) == 3
 
 
+# ── follow-up #18: relation-library events ───────────────────────────────────
+
+
+def test_reconcile_excludes_library_events_on_one_relation(tmp_path: Path) -> None:
+    """discourse-k8s-operator shape: a library object built for one relation,
+    its events observed together with that relation's own lifecycle event."""
+    _write_charm(
+        tmp_path,
+        """
+VALKEY_RELATION_NAME = "valkey"
+class C:
+    def __init__(self, framework):
+        self.valkey = ValkeyRequirer(self, VALKEY_RELATION_NAME)
+        events = self.valkey.interface.on
+        for ev in (
+            events.resource_created,
+            events.endpoints_changed,
+            events.authentication_updated,
+            self.on[VALKEY_RELATION_NAME].relation_broken,
+        ):
+            self.framework.observe(ev, self._on_valkey_changed)
+    def _on_valkey_changed(self, event): pass
+""",
+    )
+    assert detect_feature(tmp_path, _reconcile_feature()) == []
+
+
+def test_reconcile_excludes_library_events_by_keyword(tmp_path: Path) -> None:
+    _write_charm(
+        tmp_path,
+        """
+class C:
+    def __init__(self, framework):
+        self.db = DatabaseRequires(self, relation_name="database", database_name="x")
+        self.framework.observe(self.db.on.database_created, self._on_db)
+        self.framework.observe(self.db.on.endpoints_changed, self._on_db)
+        self.framework.observe(self.on.database_relation_changed, self._on_db)
+    def _on_db(self, event): pass
+""",
+    )
+    assert detect_feature(tmp_path, _reconcile_feature()) == []
+
+
+def test_reconcile_still_fires_for_libraries_on_three_relations(tmp_path: Path) -> None:
+    """Library events resolve to their endpoints; three endpoints is past cut #1's cap."""
+    _write_charm(
+        tmp_path,
+        """
+class C:
+    def __init__(self, framework):
+        self.db = DatabaseRequires(self, relation_name="database")
+        self.certs = TLSCertificatesRequiresV4(charm=self, relationship_name="certificates")
+        self.ingress = IngressPerAppRequirer(self, "ingress")
+        self.framework.observe(self.db.on.database_created, self._reconcile)
+        self.framework.observe(self.certs.on.certificate_available, self._reconcile)
+        self.framework.observe(self.ingress.on.ready, self._reconcile)
+    def _reconcile(self, event): pass
+""",
+    )
+    assert len(detect_feature(tmp_path, _reconcile_feature())) == 3
+
+
+def test_reconcile_library_without_relation_name_stays_unresolved(tmp_path: Path) -> None:
+    """A positional argument not named like a relation (a port list, a container)
+    is not read as one, so the library's events stay unresolved."""
+    _write_charm(
+        tmp_path,
+        """
+class C:
+    def __init__(self, framework):
+        self.patch = SomePatcher(self, PORTS)
+        self.framework.observe(self.patch.on.patched, self._on_changed)
+        self.framework.observe(self.patch.on.failed, self._on_changed)
+        self.framework.observe(self.on.config_changed, self._on_changed)
+    def _on_changed(self, event): pass
+""",
+    )
+    assert len(detect_feature(tmp_path, _reconcile_feature())) == 3
+
+
 # ── CALIBRATION #22 follow-up #7: bare-prefix relation endpoint ─────────────
 
 
