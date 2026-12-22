@@ -23,9 +23,9 @@
 #
 # The ledger records what a round said about a charm, not which bucket the
 # charm sat in at each weekly scan — LEDGER-EXTRACTION.md lists "bucket
-# membership at a point in time" among the things it cannot capture. These two
-# rows are the cases where that gap shows: the verdict stands, the charm has
-# since moved, and both moves are recorded in CALIBRATION.md itself.
+# membership at a point in time" among the things it cannot capture. This row is
+# the case where that gap shows: the verdict stands, the charm has since moved,
+# and the move is recorded in CALIBRATION.md itself.
 # ---------------------------------------------------------------------------
 version: 1
 exceptions:
@@ -45,22 +45,6 @@ exceptions:
       #12 tracks, not a regression against #26's reading.
     source: "CALIBRATION.md:2196-2215 (#27 dropout table), CALIBRATION.md:1999 (#26)"
 
-  - slug: "github-runner-operators/charms/planner-operator"
-    bucket: "delta"
-    ledger_verdict: "TP"
-    accepted: "2026-09-11"
-    reason: >-
-      Correctly delta on the delta/reconcile axis when #38 read it (4 handlers,
-      1 event each), and still is — no shared-handler pattern matches. It has
-      since left the delta bucket the other way: #42 sized paas_charm
-      corpus-wide and folded it into `component-graph` as that pattern's fourth
-      member, detected by base class through each file's own import table. #43
-      predicted this charm would move delta -> component-graph and #44's
-      confirmation table ticks it. Since `delta` is the residual — no
-      architecture pattern matched — any charm gaining its first pattern leaves
-      it, and a delta verdict cannot survive that by construction.
-    source: "CALIBRATION.md:6633 (#43 prediction), CALIBRATION.md:6858 (#44 confirmed)"
-
   # -------------------------------------------------------------------------
   # Group 2: false positives the ledger recorded and no cut has yet removed.
   #
@@ -69,11 +53,14 @@ exceptions:
   # agree and need no entry here, but these have not been. Each one names the
   # follow-up that tracks it, so this list doubles as the open-gap tally.
   #
-  # The thirteen `reconcile` entries are exactly the thirteen false positives
+  # The `reconcile` entries are what is left of the thirteen false positives
   # behind LEDGER-EXTRACTION.md's live-bucket census of 120 TP / 133: the ten
   # survivors it names at #32, plus content-cache and valkey arriving at #40 and
-  # juju-controller at #45. If that count moves, this list is the thing to
-  # reconcile it against.
+  # juju-controller at #45. Four have since gone. Content-cache and testflinger
+  # no longer match. observability-libs is no longer a charm, and
+  # juju-controller is now scanned as `juju-controller/kubernetes` and
+  # `juju-controller/machine`, so neither slug is in the scan. If that count
+  # moves, this list is the thing to reconcile it against.
   # -------------------------------------------------------------------------
   - slug: "cos-registration-server-k8s-operator"
     bucket: "reconcile"
@@ -112,15 +99,6 @@ exceptions:
       follow-up #11, still open.
     source: "CALIBRATION.md:1526 (#24)"
 
-  - slug: "testflinger/server/charm"
-    bucket: "reconcile"
-    ledger_verdict: "FP"
-    accepted: "2026-09-11"
-    reason: >-
-      Both qualifying handlers are narrow single-integration relays, with no
-      charm-wide convergence signal anywhere in the file.
-    source: "CALIBRATION.md:1528 (#24)"
-
   - slug: "charm-microk8s"
     bucket: "reconcile"
     ledger_verdict: "FP"
@@ -150,15 +128,6 @@ exceptions:
       instance of follow-up #13, still open.
     source: "CALIBRATION.md:3087 (#31)"
 
-  - slug: "observability-libs"
-    bucket: "reconcile"
-    ledger_verdict: "FP"
-    accepted: "2026-09-11"
-    reason: >-
-      Third confirmed instance of follow-up #11's apply-layer boilerplate, in a
-      synthetic library test-fixture charm (container named "placeholder").
-    source: "CALIBRATION.md:3093 (#31)"
-
   - slug: "charm-ubuntu"
     bucket: "reconcile"
     ledger_verdict: "FP"
@@ -169,16 +138,6 @@ exceptions:
       instance of follow-up #13, still open.
     source: "CALIBRATION.md:3336 (#32)"
 
-  - slug: "content-cache-operator/content-cache"
-    bucket: "reconcile"
-    ledger_verdict: "FP"
-    accepted: "2026-09-11"
-    reason: >-
-      All four triggers belong to one relation endpoint (certificate-transfer,
-      observed twice over) — relation-scoped plumbing the cut cannot see.
-      Follow-up #18, still open.
-    source: "CALIBRATION.md:5612 (#40)"
-
   - slug: "valkey-operator"
     bucket: "reconcile"
     ledger_verdict: "FP"
@@ -187,16 +146,6 @@ exceptions:
       Narrow single-purpose restore-workflow handler bound across heterogeneous
       triggers. Fourth instance of follow-up #13, still open.
     source: "CALIBRATION.md:5656 (#40)"
-
-  - slug: "juju-controller"
-    bucket: "reconcile"
-    ledger_verdict: "FP"
-    accepted: "2026-09-11"
-    reason: >-
-      _on_metrics_reconcile is a self-contained credential-rotation routine for
-      one subsystem wired to three heterogeneous triggers. Fifth instance of
-      follow-up #13, still open.
-    source: "CALIBRATION.md:7207 (#45)"
 
   - slug: "mongo-single-kernel-library/single_kernel_mongo"
     bucket: "delta"
@@ -284,35 +233,6 @@ exceptions:
       the same charm as the `reconcile` row #47 re-confirmed; the two buckets
       are independent questions and only the collect-status one has moved.
     source: "CALIBRATION.md:540 (#15); results.json ops.collect-status evidence at repo_sha d6d292b1"
-
-  - slug: "discourse-k8s-operator"
-    bucket: "reconcile"
-    ledger_verdict: "FP"
-    accepted: "2026-12-09"
-    reason: >-
-      The charm moved, and the detector gap it now hits is follow-up #18's,
-      still open. #21 read a single-relation OAuth handler, which cut #1 now
-      drops. Upstream #548 (f2fbe920, "Prioritize Valkey over Redis") added
-      `_on_valkey_relation_changed` (src/charm.py:124), bound to
-      `resource_created`, `endpoints_changed` and `authentication_updated` from
-      `ValkeyRequirer(self, VALKEY_RELATION_NAME)` plus
-      `self.on[VALKEY_RELATION_NAME].relation_broken`. All four belong to the
-      one valkey endpoint, but the three library events carry no relation
-      prefix, so cut #1 cannot see that. Same shape as content-cache's
-      certificate-transfer binding. The handler only calls
-      `_setup_and_activate`, so this is relation-scoped plumbing, not a
-      charm-wide reconcile.
-    source: "CALIBRATION.md:855 (#21); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
-
-  - slug: "discourse-k8s-operator"
-    bucket: "delta"
-    ledger_verdict: "TP"
-    accepted: "2026-12-09"
-    reason: >-
-      Still delta, per the #34 verdict. It leaves the delta bucket only
-      because the `reconcile` false positive above takes it, and delta is the
-      residual. Closes when follow-up #18 does.
-    source: "CALIBRATION.md:3817 (#34); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
 
   - slug: "grafana-k8s-operator"
     bucket: "delta"
