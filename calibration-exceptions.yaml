@@ -314,6 +314,25 @@ exceptions:
       residual. Closes when follow-up #18 does.
     source: "CALIBRATION.md:3817 (#34); discourse-k8s-operator src/charm.py:116-124 at repo_sha f2fbe920"
 
+  - slug: "grafana-k8s-operator"
+    bucket: "delta"
+    ledger_verdict: "TP"
+    accepted: "2026-12-22"
+    reason: >-
+      The charm moved, and the detector gap it now hits is follow-up #13's,
+      still open. #34 read five direct bindings and no shared convergence
+      handler. Upstream 64cd562 ("Implement SSL support for postgresql
+      relations") also bound `upgrade_charm` and `leader_elected` to
+      `_on_database_changed` (src/charm.py:259-263), beside the
+      DatabaseRequires library's `database_created` and `endpoints_changed`.
+      The lifecycle events take the binding past cut #1, so the detector reads
+      it as reconcile. The handler only copies the database relation's
+      connection details into peer data and restarts the service, so it is a
+      narrow single-purpose sync bound to heterogeneous triggers, not a
+      charm-wide reconcile. Delta stands per #34; closes when follow-up #13
+      does.
+    source: "CALIBRATION.md:3816 (#34); grafana-k8s-operator src/charm.py:256-263 at repo_sha d3f77116"
+
   - slug: "livepatch-k8s-operator"
     bucket: "reconcile"
     ledger_verdict: "TP"
