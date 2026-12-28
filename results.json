@@ -7465,8 +7465,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -8244,8 +8244,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -9044,8 +9044,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -9814,8 +9814,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -10667,8 +10667,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -11418,8 +11418,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -12187,8 +12187,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "91f74b1dcec5e6b63657d56dad43b93b1f6a09c9",
-        "last_commit": "2026-12-19T12:17:19+13:00",
+        "repo_sha": "b494f5527ec1bc0f965d719f43c938696f5a228e",
+        "last_commit": "2026-12-24T10:41:56+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "absent"
@@ -37441,8 +37441,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "f45ba1e083d9cbcc779541557554dacff5d83ece",
-        "last_commit": "2026-12-15T09:37:23-03:00",
+        "repo_sha": "b0c860017606798a85b28eab77edfaa4fbabacfc",
+        "last_commit": "2026-12-27T13:54:40+02:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -45390,7 +45390,7 @@
           },
           {
             "file": "src/charm.py",
-            "line": 497,
+            "line": 507,
             "detector_kind": "regex",
             "snippet": ".unit.status ="
           }
@@ -45650,7 +45650,7 @@
           },
           {
             "file": "tests/unit/test_tls.py",
-            "line": 569,
+            "line": 572,
             "detector_kind": "call-kwarg",
             "snippet": "ctx = Context("
           },
@@ -45751,25 +45751,25 @@
           },
           {
             "file": "tests/integration/test_tls.py",
-            "line": 179,
+            "line": 180,
             "detector_kind": "regex",
             "snippet": "def test_add_tls_provider_succeeds_after_removal(ops_test"
           },
           {
             "file": "tests/integration/test_tls.py",
-            "line": 210,
+            "line": 211,
             "detector_kind": "regex",
             "snippet": "def test_scale_up_tls(ops_test"
           },
           {
             "file": "tests/integration/test_tls.py",
-            "line": 220,
+            "line": 221,
             "detector_kind": "regex",
             "snippet": "def test_client_relate_maintains_quorum(ops_test"
           },
           {
             "file": "tests/integration/test_tls.py",
-            "line": 234,
+            "line": 235,
             "detector_kind": "regex",
             "snippet": "def test_renew_cert(ops_test"
           },
@@ -46766,8 +46766,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "82af19f98e2fa6dcb7a096c1df268f11a7967ad3",
-        "last_commit": "2026-12-08T09:39:15+04:00",
+        "repo_sha": "7a7f12b908455eab1bab8ca1db0e357521227673",
+        "last_commit": "2026-12-21T10:53:54Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -53591,8 +53591,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "f0b3dd5bd8b2c6f4511c704fbece1f37983ae571",
-        "last_commit": "2026-12-19T03:55:38+02:00",
+        "repo_sha": "4b168826d95156b181ba873d8b9a05d07e1367d5",
+        "last_commit": "2026-12-28T03:51:15+02:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -54936,8 +54936,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "cf2b4bb7859cb073dafb40d79355a91ea8cdc0a8",
-        "last_commit": "2026-12-19T05:13:23+02:00",
+        "repo_sha": "189c1f417bcc74017150ca6c90bc7b17a27dda55",
+        "last_commit": "2026-12-26T01:10:41+02:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -55708,8 +55708,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c8b54428db5cc1b51a8be0666bbb6d7f7cfff74d",
-        "last_commit": "2026-12-19T14:14:18+02:00",
+        "repo_sha": "96daf26d9c5e2c58914d1eee051ab7cfa238e724",
+        "last_commit": "2026-12-28T04:04:30+02:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -62162,9 +62162,9 @@
         ],
         "min_juju_version": null,
         "max_juju_version": null,
-        "ops_requirement": "==3.10.0",
+        "ops_requirement": "==3.11.0",
         "ops_requirement_source": "pyproject.toml",
-        "ops_min_version": "3.10.0",
+        "ops_min_version": "3.11.0",
         "charm_user": null,
         "library_count": 0,
         "library_names": [],
@@ -62179,8 +62179,8 @@
         "provides_own_library": false,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "de3cdfc854cebff2681c04b099d6b64f3736de24",
-        "last_commit": "2026-12-15T15:55:04-05:00",
+        "repo_sha": "11f8f05d4c16eda0bfa074ce811bb22e7899f870",
+        "last_commit": "2026-12-25T09:28:13Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -63075,9 +63075,9 @@
         ],
         "min_juju_version": null,
         "max_juju_version": null,
-        "ops_requirement": "==3.10.0",
+        "ops_requirement": "==3.11.0",
         "ops_requirement_source": "pyproject.toml",
-        "ops_min_version": "3.10.0",
+        "ops_min_version": "3.11.0",
         "charm_user": null,
         "library_count": 2,
         "library_names": [
@@ -63107,8 +63107,8 @@
         "provides_own_library": false,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "de3cdfc854cebff2681c04b099d6b64f3736de24",
-        "last_commit": "2026-12-15T15:55:04-05:00",
+        "repo_sha": "11f8f05d4c16eda0bfa074ce811bb22e7899f870",
+        "last_commit": "2026-12-25T09:28:13Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -66675,8 +66675,8 @@
           "tox",
           "make"
         ],
-        "repo_sha": "595d63dd07880cc2c9b2346452c6756c03e52c8a",
-        "last_commit": "2026-12-19T01:24:45Z",
+        "repo_sha": "7c9a8b34ab8f684cfd2891968758c74c032b7d8f",
+        "last_commit": "2026-12-26T05:00:18Z",
         "stale": false,
         "architecture": [
           "component-graph"
@@ -68113,8 +68113,8 @@
         "tooling": [
           "make"
         ],
-        "repo_sha": "41b3b721e84f0e0ae4a11e72bf4556077f0c63f1",
-        "last_commit": "2026-12-19T15:55:11Z",
+        "repo_sha": "46dfd865c84d0fbeac2174b6268e365c988a5138",
+        "last_commit": "2026-12-27T07:09:36Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -78187,8 +78187,8 @@
         "tooling": [
           "make"
         ],
-        "repo_sha": "54027f791ef729378fd55de756fc4625f3f63ff0",
-        "last_commit": "2026-12-20T15:47:49Z",
+        "repo_sha": "5c2fa041a8e95742ba71b69aac34ee9eb14c5c8a",
+        "last_commit": "2026-12-27T00:12:09Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -278683,1173 +278683,6 @@
       }
     }
   },
-  "livepatch-k8s-operator": {
-    "name": "livepatch-k8s-operator",
-    "team": "",
-    "repo_url": "https://github.com/canonical/livepatch-k8s-operator",
-    "features": {
-      "ops.collect-status": {
-        "present": false,
-        "evidence": [],
-        "score": "clear-gap",
-        "rationale": "charm sets status directly \u2014 migrate to collect-status for proper status aggregation"
-      },
-      "ops.status-set-directly": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 344,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 350,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 519,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 570,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 590,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 598,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 603,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 643,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 654,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 657,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 671,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 766,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 781,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 906,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 1092,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 1117,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 1331,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          }
-        ]
-      },
-      "ops.secrets": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/utils.py",
-            "line": 92,
-            "detector_kind": "call",
-            "snippet": "return charm.model.get_secret(id=secret_id).get_content(refresh=True)"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 1250,
-            "detector_kind": "call",
-            "snippet": "contract_token_secret = self.model.get_secret(id=contract_token_secret_id)"
-          }
-        ]
-      },
-      "ops.stored-state": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "absence is desirable \u2014 StoredState is discouraged for new code"
-      },
-      "ops.relation-app-data": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has 13 provides/requires relations \u2014 app-scope data is the canonical bag"
-      },
-      "ops.pebble-ready": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 94,
-            "detector_kind": "regex",
-            "snippet": "on.livepatch_pebble_ready"
-          }
-        ]
-      },
-      "ops.pebble-custom-notice": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "K8s workload charm \u2014 custom notices let the workload signal events back to the charm"
-      },
-      "ops.leader-events": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 93,
-            "detector_kind": "observe-event",
-            "snippet": "observe(self.on.leader_elected"
-          }
-        ]
-      },
-      "ops.open-ports": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.action-handlers": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 101,
-            "detector_kind": "regex",
-            "snippet": "on.restart_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 102,
-            "detector_kind": "regex",
-            "snippet": "on.schema_upgrade_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 103,
-            "detector_kind": "regex",
-            "snippet": "on.schema_version_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 105,
-            "detector_kind": "regex",
-            "snippet": "on.get_resource_token_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 107,
-            "detector_kind": "regex",
-            "snippet": "on.emit_updated_config_action"
-          }
-        ]
-      },
-      "pebble.checks": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 618,
-            "detector_kind": "regex",
-            "snippet": "\"checks\": {"
-          }
-        ]
-      },
-      "pebble.log-forwarding": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 19,
-            "detector_kind": "import",
-            "snippet": "from charms.loki_k8s.v1.loki_push_api import LogForwarder, LogProxyConsumer"
-          }
-        ]
-      },
-      "pebble.restart-delay": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.unit-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 20,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          },
-          {
-            "file": "tests/unit/test_timescale_db.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.harness": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 20,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          },
-          {
-            "file": "tests/unit/test_timescale_db.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.scenario": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.context-identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "jubilant.integration-tests": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but no jubilant import \u2014 likely using older harness/pytest-operator"
-      },
-      "testing.pytest-operator": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/test_airgapped.py",
-            "line": 18,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_airgapped.py",
-            "line": 24,
-            "detector_kind": "regex",
-            "snippet": "def test_airgapped_contracts_integration(ops_test"
-          },
-          {
-            "file": "tests/integration/charm_utils.py",
-            "line": 8,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 18,
-            "detector_kind": "regex",
-            "snippet": "def test_application_is_up(ops_test"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 37,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_version_is_set(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 15,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 62,
-            "detector_kind": "regex",
-            "snippet": "def test_deploy_and_relate_otel_collector(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 101,
-            "detector_kind": "regex",
-            "snippet": "def test_otel_metrics_env_vars_populated(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 122,
-            "detector_kind": "regex",
-            "snippet": "def test_prometheus_alert_rules_published(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 139,
-            "detector_kind": "regex",
-            "snippet": "def test_otel_metrics_enabled_flag_is_independent(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 152,
-            "detector_kind": "regex",
-            "snippet": "def test_otel_metrics_enabled_via_config(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 176,
-            "detector_kind": "regex",
-            "snippet": "def test_otel_metrics_relation_removed_clears_env_vars(ops_test"
-          },
-          {
-            "file": "tests/integration/test_otlp.py",
-            "line": 201,
-            "detector_kind": "regex",
-            "snippet": "def test_cleanup(ops_test"
-          },
-          {
-            "file": "tests/integration/fixtures.py",
-            "line": 19,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/helpers.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_ingress.py",
-            "line": 10,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_ingress.py",
-            "line": 17,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_integrates(ops_test"
-          },
-          {
-            "file": "tests/integration/test_upgrade.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_upgrade.py",
-            "line": 17,
-            "detector_kind": "regex",
-            "snippet": "def test_upgrade(ops_test"
-          },
-          {
-            "file": "tests/integration/test_timescale_db.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_timescale_db.py",
-            "line": 25,
-            "detector_kind": "regex",
-            "snippet": "def test_metrics_db_relation_integration(ops_test"
-          },
-          {
-            "file": "tests/integration/test_timescale_db.py",
-            "line": 70,
-            "detector_kind": "regex",
-            "snippet": "def test_metrics_db_config_options(ops_test"
-          },
-          {
-            "file": "tests/integration/test_timescale_db.py",
-            "line": 94,
-            "detector_kind": "regex",
-            "snippet": "def test_metrics_db_relation_broken(ops_test"
-          },
-          {
-            "file": "tests/integration/test_timescale_db.py",
-            "line": 115,
-            "detector_kind": "regex",
-            "snippet": "def test_cleanup(ops_test"
-          }
-        ]
-      },
-      "testing.zaza": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 no tests/tests.yaml found"
-      },
-      "testing.juju-2": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/integration_test.yaml",
-            "line": 28,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "2.9/stable"
-          }
-        ]
-      },
-      "testing.juju-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/integration_test.yaml",
-            "line": 69,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.6/stable"
-          }
-        ]
-      },
-      "testing.juju-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.pytest-jubilant": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.pytest-log-config": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "pyproject.toml",
-            "line": 0,
-            "detector_kind": "pytest-config-key",
-            "snippet": "[tool.pytest.ini_options] log_cli_level='INFO'"
-          }
-        ]
-      },
-      "testing.caplog": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.concierge": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but its CI provisions Juju by hand \u2014 concierge declares the environment instead, and is what the charm-tech workflows assume"
-      },
-      "charmlibs.namespace": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 16,
-            "detector_kind": "import",
-            "snippet": "from charmlibs.interfaces.otlp import OtlpRequirer, RuleStore"
-          },
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 13,
-            "detector_kind": "import",
-            "snippet": "from charmlibs.interfaces.otlp import RuleStore"
-          }
-        ]
-      },
-      "charmlibs.data-platform": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 17,
-            "detector_kind": "import",
-            "snippet": "from charms.data_platform_libs.v0.data_interfaces import DatabaseRequires"
-          }
-        ]
-      },
-      "charmlibs.observability": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.cos-agent": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.rolling-ops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.rollingops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.auth-proxy": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.forward-auth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.istio-metadata": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.k8s-backup-target": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.ldap": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.oauth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.openfga": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.lightkube": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.pydantic": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-relation": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config.params": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "typed action parameters are reported, not scored \u2014 the charm may have no actions"
-      },
-      "ops.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.tracing.manual": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not depend on ops[tracing]"
-      },
-      "ops.typed-config.handled-errors": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not use the typed config/params API"
-      },
-      "db.postgresql": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires database-legacy: pgsql"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires database: postgresql_client"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires metrics-db: postgresql_client"
-          }
-        ]
-      },
-      "db.mysql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mongodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.redis": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.opensearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.elasticsearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.kafka": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.cassandra": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.etcd": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.memcached": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.influxdb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.zookeeper": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.arangodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.db2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.none": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "iface.ingress": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires nginx-route: nginx-route"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires ingress: ingress"
-          }
-        ]
-      },
-      "iface.metrics": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides metrics-endpoint: prometheus_scrape"
-          }
-        ]
-      },
-      "iface.logs": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires log-proxy: loki_push_api"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires logging: loki_push_api"
-          }
-        ]
-      },
-      "iface.dashboards": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides grafana-dashboard: grafana_dashboard"
-          }
-        ]
-      },
-      "iface.tracing": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires send-traces: tracing"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires send-otlp: otlp"
-          }
-        ]
-      },
-      "iface.tls": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "TLS can be terminated at the charm's ingress"
-      },
-      "iface.object-storage": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "iface.identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "requires-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-6-10": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-11-plus": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires=11"
-          }
-        ]
-      },
-      "provides-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-2": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "provides=2"
-          }
-        ]
-      },
-      "provides-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-4-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-6-plus": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires-optional=9"
-          }
-        ]
-      },
-      "__meta__": {
-        "has_containers": true,
-        "relations": [
-          {
-            "name": "grafana-dashboard",
-            "role": "provides",
-            "interface": "grafana_dashboard"
-          },
-          {
-            "name": "metrics-endpoint",
-            "role": "provides",
-            "interface": "prometheus_scrape"
-          },
-          {
-            "name": "database-legacy",
-            "role": "requires",
-            "interface": "pgsql"
-          },
-          {
-            "name": "database",
-            "role": "requires",
-            "interface": "postgresql_client"
-          },
-          {
-            "name": "metrics-db",
-            "role": "requires",
-            "interface": "postgresql_client"
-          },
-          {
-            "name": "cve-catalog",
-            "role": "requires",
-            "interface": "cve-catalog"
-          },
-          {
-            "name": "pro-airgapped-server",
-            "role": "requires",
-            "interface": "livepatch-pro-airgapped-server"
-          },
-          {
-            "name": "nginx-route",
-            "role": "requires",
-            "interface": "nginx-route"
-          },
-          {
-            "name": "ingress",
-            "role": "requires",
-            "interface": "ingress"
-          },
-          {
-            "name": "send-traces",
-            "role": "requires",
-            "interface": "tracing"
-          },
-          {
-            "name": "send-otlp",
-            "role": "requires",
-            "interface": "otlp"
-          },
-          {
-            "name": "log-proxy",
-            "role": "requires",
-            "interface": "loki_push_api"
-          },
-          {
-            "name": "logging",
-            "role": "requires",
-            "interface": "loki_push_api"
-          },
-          {
-            "name": "livepatch",
-            "role": "peers",
-            "interface": "livepatch"
-          }
-        ],
-        "config_keys": [],
-        "secret_like_config": [],
-        "secret_typed_config": [],
-        "has_integration_tests": true,
-        "is_reactive": false,
-        "is_legacy_classic": false,
-        "is_subordinate": false,
-        "is_workload_less": false,
-        "charm_name": "canonical-livepatch-server-k8s",
-        "charmcraft_plugins": [],
-        "bases": [
-          "ubuntu@22.04"
-        ],
-        "min_juju_version": null,
-        "max_juju_version": null,
-        "ops_requirement": "",
-        "ops_requirement_source": "requirements.txt",
-        "ops_min_version": null,
-        "charm_user": null,
-        "library_count": 8,
-        "library_names": [
-          "loki_k8s",
-          "nginx_ingress_integrator",
-          "grafana_k8s",
-          "tempo_coordinator_k8s",
-          "data_platform_libs",
-          "prometheus_k8s",
-          "observability_libs",
-          "traefik_k8s"
-        ],
-        "library_versions": {
-          "data_platform_libs.data_interfaces": "0.12",
-          "grafana_k8s.grafana_dashboard": "0.35",
-          "loki_k8s.loki_push_api": "1.22",
-          "nginx_ingress_integrator.nginx_route": "0.7",
-          "observability_libs.juju_topology": "0.6",
-          "prometheus_k8s.prometheus_scrape": "0.36",
-          "tempo_coordinator_k8s.tracing": "0.11",
-          "traefik_k8s.ingress": "2.19"
-        },
-        "src_modules": [
-          "constants",
-          "legacy_constants",
-          "log_redactor",
-          "state",
-          "utils"
-        ],
-        "charmlibs_count": 1,
-        "charmlibs_names": [
-          "interfaces.otlp"
-        ],
-        "charmlibs_specifiers": {
-          "interfaces.otlp": "==0.5.0"
-        },
-        "provides_own_library": false,
-        "has_terraform_module": false,
-        "tooling": [
-          "tox",
-          "make"
-        ],
-        "repo_sha": "b1f7913ce0dbf644e460a96080b6cc076866e17f",
-        "last_commit": "2026-12-08T15:36:44+02:00",
-        "stale": false,
-        "architecture": [],
-        "charmhub_listing": "listed"
-      }
-    }
-  },
   "logstash-charm": {
     "name": "logstash-charm",
     "team": "",
@@ -288641,8 +287474,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "a4d4fbd5eb82d83615f2dd83bd0d38ad90a87f33",
-        "last_commit": "2026-10-20T09:40:22+02:00",
+        "repo_sha": "10aac010f68865986aaa8a2c51f9a614c4b44921",
+        "last_commit": "2026-12-22T10:43:38+08:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -295411,8 +294244,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "b2e8ff0b362b03cd2d54262ceb02a766f24818a6",
-        "last_commit": "2026-12-19T04:02:57+02:00",
+        "repo_sha": "13e5735609dcd2414f2cb957dc61fe11fea9c2b1",
+        "last_commit": "2026-12-21T09:03:25+02:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -395135,2114 +393968,6 @@
       }
     }
   },
-  "github-runner-image-builder-operator": {
-    "name": "github-runner-image-builder-operator",
-    "team": "",
-    "repo_url": "https://github.com/canonical/github-runner-image-builder-operator",
-    "features": {
-      "ops.collect-status": {
-        "present": false,
-        "evidence": [],
-        "score": "clear-gap",
-        "rationale": "charm sets status directly \u2014 migrate to collect-status for proper status aggregation"
-      },
-      "ops.status-set-directly": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 86,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 89,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 97,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 100,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 121,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 175,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 275,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 290,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 303,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 380,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/image.py",
-            "line": 59,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/image.py",
-            "line": 72,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          }
-        ]
-      },
-      "ops.secrets": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/state.py",
-            "line": 657,
-            "detector_kind": "call",
-            "snippet": "secret = charm.model.get_secret(id=password_secret_id)"
-          },
-          {
-            "file": "src/state.py",
-            "line": 769,
-            "detector_kind": "call",
-            "snippet": "secret = charm.model.get_secret(id=script_secret_id)"
-          }
-        ]
-      },
-      "ops.stored-state": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "absence is desirable \u2014 StoredState is discouraged for new code"
-      },
-      "ops.relation-app-data": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has 2 provides/requires relations \u2014 app-scope data is the canonical bag"
-      },
-      "ops.pebble-ready": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.pebble-custom-notice": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.leader-events": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.open-ports": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.action-handlers": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 74,
-            "detector_kind": "regex",
-            "snippet": "on.run_action"
-          }
-        ]
-      },
-      "pebble.checks": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "pebble.log-forwarding": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "pebble.restart-delay": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.unit-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_image.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          },
-          {
-            "file": "tests/unit/test_state.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          },
-          {
-            "file": "tests/unit/conftest.py",
-            "line": 10,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.harness": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_image.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          },
-          {
-            "file": "tests/unit/test_state.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          },
-          {
-            "file": "tests/unit/conftest.py",
-            "line": 10,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.scenario": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.context-identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "jubilant.integration-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/types.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/helpers.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_upgrade.py",
-            "line": 10,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 19,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          }
-        ]
-      },
-      "testing.pytest-operator": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.zaza": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 no tests/tests.yaml found"
-      },
-      "testing.juju-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/terraform_test.yaml",
-            "line": 96,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.6/stable"
-          }
-        ]
-      },
-      "testing.juju-4": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/integration_test.yaml",
-            "line": 16,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "4/stable \u2014 via canonical/operator-workflows@main:.github/workflows/integration_test_run.yaml"
-          }
-        ]
-      },
-      "testing.juju-4.0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.pytest-jubilant": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 50,
-            "detector_kind": "regex",
-            "snippet": "def test_image_relation(juju"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 61,
-            "detector_kind": "regex",
-            "snippet": "def test_cos_agent_relation(juju"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 95,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_another_app_does_not_rebuild_image(  # pylint: disable=R0913,R0914,R0917\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 162,
-            "detector_kind": "regex",
-            "snippet": "def test_periodic_rebuilt(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 225,
-            "detector_kind": "regex",
-            "snippet": "def test_log_rotated(juju"
-          },
-          {
-            "file": "tests/integration/test_upgrade.py",
-            "line": 81,
-            "detector_kind": "regex",
-            "snippet": "def test_image_build(\n    juju"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 174,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_fixture(\n    juju"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 193,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_2_fixture(\n    juju"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 375,
-            "detector_kind": "regex",
-            "snippet": "def test_configs_fixture(\n    juju"
-          }
-        ]
-      },
-      "testing.pytest-log-config": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "pyproject.toml",
-            "line": 0,
-            "detector_kind": "pytest-config-key",
-            "snippet": "[tool.pytest.ini_options] log_cli_level='INFO'"
-          }
-        ]
-      },
-      "testing.caplog": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_image.py",
-            "line": 30,
-            "detector_kind": "regex",
-            "snippet": "def test__on_image_relation_joined_unit_data_not_ready(\n    monkeypatch: pytest.MonkeyPatch,\n    caplog"
-          },
-          {
-            "file": "tests/unit/test_image.py",
-            "line": 50,
-            "detector_kind": "regex",
-            "snippet": "def test__on_image_relation_joined_no_image(\n    monkeypatch: pytest.MonkeyPatch,\n    caplog"
-          },
-          {
-            "file": "tests/unit/test_builder.py",
-            "line": 127,
-            "detector_kind": "regex",
-            "snippet": "def test__install_dependencies_uninstalling_app_fail(\n    monkeypatch: pytest.MonkeyPatch, caplog"
-          },
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 307,
-            "detector_kind": "regex",
-            "snippet": "def test__setup_logrotate_error(\n    monkeypatch, tmp_path, charm: GithubRunnerImageBuilderCharm, caplog"
-          },
-          {
-            "file": "tests/unit/test_state.py",
-            "line": 511,
-            "detector_kind": "regex",
-            "snippet": "def test__parse_openstack_clouds_auth_configs_from_relation_no_units(\n    harness: Harness, charm: GithubRunnerImageBuil"
-          },
-          {
-            "file": "tests/unit/test_state.py",
-            "line": 856,
-            "detector_kind": "regex",
-            "snippet": "def test__parse_openstack_clouds_auth_configs_from_relation_incomplete_unit_data(\n    harness: Harness,\n    charm: Githu"
-          }
-        ]
-      },
-      "testing.concierge": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but its CI provisions Juju by hand \u2014 concierge declares the environment instead, and is what the charm-tech workflows assume"
-      },
-      "charmlibs.namespace": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.data-platform": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.observability": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.cos-agent": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 22,
-            "detector_kind": "import",
-            "snippet": "from charms.grafana_agent.v0.cos_agent import COSAgentProvider"
-          }
-        ]
-      },
-      "charmlibs.rolling-ops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.rollingops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.auth-proxy": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.forward-auth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.istio-metadata": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.k8s-backup-target": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.ldap": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.oauth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.openfga": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.lightkube": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.pydantic": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/state.py",
-            "line": 15,
-            "detector_kind": "import",
-            "snippet": "import pydantic"
-          }
-        ]
-      },
-      "ops.typed-relation": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config.params": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "typed action parameters are reported, not scored \u2014 the charm may have no actions"
-      },
-      "ops.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.tracing.manual": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not depend on ops[tracing]"
-      },
-      "ops.typed-config.handled-errors": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not use the typed config/params API"
-      },
-      "db.postgresql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mysql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mongodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.redis": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.opensearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.elasticsearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.kafka": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.cassandra": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.etcd": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.memcached": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.influxdb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.zookeeper": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.arangodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.db2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.none": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "no listed interface required"
-          }
-        ]
-      },
-      "iface.ingress": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.metrics": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.logs": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.dashboards": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.tls": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.object-storage": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "iface.identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "requires-0": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires=0"
-          }
-        ]
-      },
-      "requires-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-6-10": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-11-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-2": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "provides=2"
-          }
-        ]
-      },
-      "provides-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-0": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires-optional=0"
-          }
-        ]
-      },
-      "requires-optional-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-4-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "__meta__": {
-        "has_containers": false,
-        "relations": [
-          {
-            "name": "image",
-            "role": "provides",
-            "interface": "github_runner_image_v0"
-          },
-          {
-            "name": "cos-agent",
-            "role": "provides",
-            "interface": "cos_agent"
-          }
-        ],
-        "config_keys": [
-          "architecture",
-          "base-image",
-          "build-flavor",
-          "build-network",
-          "build-interval",
-          "openstack-auth-url",
-          "openstack-password-secret",
-          "openstack-project-domain-name",
-          "openstack-project-name",
-          "openstack-user-domain-name",
-          "openstack-user-name",
-          "revision-history-limit",
-          "runner-version",
-          "script-url",
-          "script-secret-id",
-          "script-secret"
-        ],
-        "secret_like_config": [
-          "openstack-password-secret",
-          "script-secret"
-        ],
-        "secret_typed_config": [
-          "openstack-password-secret",
-          "script-secret-id"
-        ],
-        "has_integration_tests": true,
-        "is_reactive": false,
-        "is_legacy_classic": false,
-        "is_subordinate": false,
-        "is_workload_less": true,
-        "charm_name": "github-runner-image-builder",
-        "charmcraft_plugins": [
-          "nil"
-        ],
-        "bases": [],
-        "min_juju_version": null,
-        "max_juju_version": null,
-        "ops_requirement": "==3.7.0",
-        "ops_requirement_source": "requirements.txt",
-        "ops_min_version": "3.7.0",
-        "charm_user": null,
-        "library_count": 2,
-        "library_names": [
-          "grafana_agent",
-          "operator_libs_linux"
-        ],
-        "library_versions": {
-          "grafana_agent.cos_agent": "0.25",
-          "operator_libs_linux.apt": "0.20",
-          "operator_libs_linux.passwd": "0.5",
-          "operator_libs_linux.systemd": "1.5"
-        },
-        "src_modules": [
-          "builder",
-          "charm_utils",
-          "exceptions",
-          "image",
-          "pipx",
-          "state"
-        ],
-        "charmlibs_count": 0,
-        "charmlibs_names": [],
-        "charmlibs_specifiers": {},
-        "provides_own_library": false,
-        "has_terraform_module": true,
-        "tooling": [
-          "tox",
-          "make"
-        ],
-        "repo_sha": "e8d670ab39ed1b348bcd03cc4c250ba128f80eb7",
-        "last_commit": "2026-12-14T11:31:34+01:00",
-        "stale": false,
-        "architecture": [],
-        "charmhub_listing": "unlisted"
-      }
-    }
-  },
-  "github-runner-operator": {
-    "name": "github-runner-operator",
-    "team": "",
-    "repo_url": "https://github.com/canonical/github-runner-operator",
-    "features": {
-      "ops.collect-status": {
-        "present": false,
-        "evidence": [],
-        "score": "clear-gap",
-        "rationale": "charm sets status directly \u2014 migrate to collect-status for proper status aggregation"
-      },
-      "ops.status-set-directly": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 143,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 146,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 149,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 153,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 183,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 360,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 389,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 511,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 516,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 532,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 537,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 542,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 545,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 550,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 553,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          }
-        ]
-      },
-      "ops.secrets": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm_state.py",
-            "line": 900,
-            "detector_kind": "call",
-            "snippet": "token_secret = charm.model.get_secret(id=token_secret_id)"
-          },
-          {
-            "file": "src/charm_state.py",
-            "line": 198,
-            "detector_kind": "call",
-            "snippet": "token_secret = charm.model.get_secret(id=token_secret_id)"
-          },
-          {
-            "file": "src/charm_state.py",
-            "line": 227,
-            "detector_kind": "call",
-            "snippet": "private_key_secret = charm.model.get_secret(id=private_key_secret_id)"
-          },
-          {
-            "file": "src/charm_state.py",
-            "line": 419,
-            "detector_kind": "call",
-            "snippet": "cloud_secret = charm.model.get_secret(id=openstack_clouds_yaml_secret_id)"
-          }
-        ]
-      },
-      "ops.stored-state": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 195,
-            "detector_kind": "call",
-            "snippet": "_stored = StoredState()"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 43,
-            "detector_kind": "import",
-            "snippet": "from ops.framework import StoredState"
-          }
-        ],
-        "score": "worth-considering",
-        "rationale": "StoredState is discouraged \u2014 migrate to peer-relation data or external state"
-      },
-      "ops.relation-app-data": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 582,
-            "detector_kind": "regex",
-            "snippet": "relation.data[self.app]"
-          },
-          {
-            "file": "src/charm_state.py",
-            "line": 891,
-            "detector_kind": "regex",
-            "snippet": "relation.data[relation.app]"
-          }
-        ]
-      },
-      "ops.pebble-ready": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.pebble-custom-notice": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.leader-events": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.open-ports": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.action-handlers": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 275,
-            "detector_kind": "regex",
-            "snippet": "on.check_runners_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 276,
-            "detector_kind": "regex",
-            "snippet": "on.flush_runners_action"
-          }
-        ]
-      },
-      "pebble.checks": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "pebble.log-forwarding": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "pebble.restart-delay": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.unit-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 20,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.harness": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 20,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.scenario": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.context-identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "jubilant.integration-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/test_charm_no_runner.py",
-            "line": 8,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_charm_runner.py",
-            "line": 8,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_prometheus_metrics.py",
-            "line": 13,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_prometheus_metrics.py",
-            "line": 18,
-            "detector_kind": "import",
-            "snippet": "from jubilant.statustypes import AppStatus"
-          },
-          {
-            "file": "tests/integration/test_charm_upgrade.py",
-            "line": 9,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/test_multi_unit_same_machine.py",
-            "line": 13,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 18,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/helpers/common.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          },
-          {
-            "file": "tests/integration/helpers/openstack.py",
-            "line": 7,
-            "detector_kind": "import",
-            "snippet": "import jubilant"
-          }
-        ]
-      },
-      "testing.pytest-operator": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.zaza": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 no tests/tests.yaml found"
-      },
-      "testing.juju-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/e2e_test.yaml",
-            "line": 15,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.6/stable \u2014 via canonical/operator-workflows@main:.github/workflows/integration_test_run.yaml"
-          },
-          {
-            "file": ".github/workflows/integration_test.yaml",
-            "line": 17,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.6/stable \u2014 via canonical/operator-workflows@main:.github/workflows/integration_test_run.yaml"
-          },
-          {
-            "file": ".github/workflows/test_terraform_module_plan.yaml",
-            "line": 38,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.6/stable"
-          }
-        ]
-      },
-      "testing.juju-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.pytest-jubilant": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/test_charm_no_runner.py",
-            "line": 15,
-            "detector_kind": "regex",
-            "snippet": "def test_check_runners_no_runners(juju"
-          },
-          {
-            "file": "tests/integration/test_charm_no_runner.py",
-            "line": 32,
-            "detector_kind": "regex",
-            "snippet": "def test_planner_integration(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm_runner.py",
-            "line": 63,
-            "detector_kind": "regex",
-            "snippet": "def test_check_runner(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm_runner.py",
-            "line": 83,
-            "detector_kind": "regex",
-            "snippet": "def test_flush_runner_and_resource_config(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm_runner.py",
-            "line": 153,
-            "detector_kind": "regex",
-            "snippet": "def test_custom_pre_job_script(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm_runner.py",
-            "line": 198,
-            "detector_kind": "regex",
-            "snippet": "def test_otel_collector_endpoint_pre_job_installs_config(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_prometheus_metrics.py",
-            "line": 109,
-            "detector_kind": "regex",
-            "snippet": "def test_prometheus_metrics(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_charm_upgrade.py",
-            "line": 34,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_upgrade(\n    juju"
-          },
-          {
-            "file": "tests/integration/test_multi_unit_same_machine.py",
-            "line": 21,
-            "detector_kind": "regex",
-            "snippet": "def test_multi_unit_same_machine_co_location(\n    juju"
-          }
-        ]
-      },
-      "testing.pytest-log-config": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "pyproject.toml",
-            "line": 0,
-            "detector_kind": "pytest-config-key",
-            "snippet": "[tool.pytest.ini_options] log_cli_level='INFO'"
-          }
-        ]
-      },
-      "testing.caplog": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "github-runner-manager/tests/unit/metrics/test_runner.py",
-            "line": 64,
-            "detector_kind": "regex",
-            "snippet": "def test_pull_runner_metrics_errors(caplog"
-          },
-          {
-            "file": "github-runner-manager/tests/unit/metrics/test_runner.py",
-            "line": 499,
-            "detector_kind": "regex",
-            "snippet": "def test_issue_events_returns_empty_set_on_issue_event_failure(\n    issue_event_mock: MagicMock,\n    caplog"
-          },
-          {
-            "file": "github-runner-manager/tests/unit/openstack_cloud/test_openstack_cloud.py",
-            "line": 328,
-            "detector_kind": "regex",
-            "snippet": "def test__delete_keypair_fail(\n    openstack_cloud: OpenstackCloud, mock_openstack_conn: MagicMock, caplog"
-          },
-          {
-            "file": "github-runner-manager/tests/unit/openstack_cloud/test_openstack_cloud.py",
-            "line": 350,
-            "detector_kind": "regex",
-            "snippet": "def test__delete_keypair_error(\n    openstack_cloud: OpenstackCloud, mock_openstack_conn: MagicMock, caplog"
-          },
-          {
-            "file": "github-runner-manager/tests/unit/openstack_cloud/test_openstack_cloud.py",
-            "line": 374,
-            "detector_kind": "regex",
-            "snippet": "def test_delete_instances_partial_server_delete_failure(\n    monkeypatch: pytest.MonkeyPatch, openstack_cloud: Openstack"
-          }
-        ]
-      },
-      "testing.concierge": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but its CI provisions Juju by hand \u2014 concierge declares the environment instead, and is what the charm-tech workflows assume"
-      },
-      "charmlibs.namespace": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.data-platform": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.observability": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.cos-agent": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 25,
-            "detector_kind": "import",
-            "snippet": "from charms.grafana_agent.v0.cos_agent import COSAgentProvider"
-          }
-        ]
-      },
-      "charmlibs.rolling-ops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.rollingops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.auth-proxy": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.forward-auth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.istio-metadata": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.k8s-backup-target": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.ldap": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.oauth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.openfga": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.lightkube": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.pydantic": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/models.py",
-            "line": 9,
-            "detector_kind": "import",
-            "snippet": "from pydantic import AnyHttpUrl"
-          },
-          {
-            "file": "src/charm_state.py",
-            "line": 30,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel, ValidationError, create_model_from_typeddict, validator"
-          },
-          {
-            "file": "src/logrotate.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/planner_client.py",
-            "line": 15,
-            "detector_kind": "import",
-            "snippet": "from pydantic import AnyHttpUrl, BaseModel"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/metrics/runner.py",
-            "line": 19,
-            "detector_kind": "import",
-            "snippet": "from pydantic import NonNegativeFloat, ValidationError"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/metrics/events.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel, NonNegativeFloat"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/manager/vm_manager.py",
-            "line": 13,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel, Field, NonNegativeFloat"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/openstack_cloud/configuration.py",
-            "line": 6,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/platform/github_provider.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pydantic import HttpUrl"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/platform/platform_provider.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from pydantic import HttpUrl"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/types_/github.py",
-            "line": 12,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/configuration/github.py",
-            "line": 8,
-            "detector_kind": "import",
-            "snippet": "from pydantic import BaseModel"
-          },
-          {
-            "file": "github-runner-manager/src/github_runner_manager/configuration/base.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pydantic import AnyHttpUrl, BaseModel, Field, IPvAnyAddress, root_validator"
-          }
-        ]
-      },
-      "ops.typed-relation": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config.params": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "typed action parameters are reported, not scored \u2014 the charm may have no actions"
-      },
-      "ops.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.tracing.manual": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not depend on ops[tracing]"
-      },
-      "ops.typed-config.handled-errors": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not use the typed config/params API"
-      },
-      "db.postgresql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mysql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mongodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.redis": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.opensearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.elasticsearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.kafka": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.cassandra": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.etcd": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.memcached": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.influxdb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.zookeeper": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.arangodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.db2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.none": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "no listed interface required"
-          }
-        ]
-      },
-      "iface.ingress": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.metrics": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.logs": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.dashboards": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.tls": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.object-storage": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "iface.identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "requires-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires=3"
-          }
-        ]
-      },
-      "requires-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-6-10": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-11-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-1": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "provides=1"
-          }
-        ]
-      },
-      "provides-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-0": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires-optional=0"
-          }
-        ]
-      },
-      "requires-optional-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-4-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "__meta__": {
-        "has_containers": false,
-        "relations": [
-          {
-            "name": "cos-agent",
-            "role": "provides",
-            "interface": "cos_agent"
-          },
-          {
-            "name": "debug-ssh",
-            "role": "requires",
-            "interface": "debug-ssh"
-          },
-          {
-            "name": "image",
-            "role": "requires",
-            "interface": "github_runner_image_v0"
-          },
-          {
-            "name": "planner",
-            "role": "requires",
-            "interface": "github_runner_planner_v0"
-          }
-        ],
-        "config_keys": [
-          "dockerhub-mirror",
-          "openstack-clouds-yaml",
-          "openstack-clouds-yaml-secret-id",
-          "openstack-flavor",
-          "openstack-network",
-          "experimental-use-aproxy",
-          "aproxy-exclude-addresses",
-          "aproxy-redirect-ports",
-          "group",
-          "labels",
-          "path",
-          "reconcile-interval",
-          "allow-external-contributor",
-          "test-mode",
-          "token",
-          "token-secret-id",
-          "github-app-client-id",
-          "github-app-installation-id",
-          "github-app-private-key-secret-id",
-          "virtual-machines",
-          "base-virtual-machines",
-          "max-total-virtual-machines",
-          "flavor-label-combinations",
-          "manager-ssh-proxy-command",
-          "pre-job-script",
-          "runner-http-proxy",
-          "use-runner-proxy-for-tmate",
-          "runner-manager-log-level",
-          "otel-collector-endpoint"
-        ],
-        "secret_like_config": [
-          "token"
-        ],
-        "secret_typed_config": [],
-        "has_integration_tests": true,
-        "is_reactive": false,
-        "is_legacy_classic": false,
-        "is_subordinate": false,
-        "is_workload_less": true,
-        "charm_name": "github-runner",
-        "charmcraft_plugins": [],
-        "bases": [],
-        "min_juju_version": null,
-        "max_juju_version": null,
-        "ops_requirement": null,
-        "ops_requirement_source": null,
-        "ops_min_version": null,
-        "charm_user": null,
-        "library_count": 3,
-        "library_names": [
-          "grafana_agent",
-          "operator_libs_linux",
-          "data_platform_libs"
-        ],
-        "library_versions": {
-          "data_platform_libs.data_interfaces": "0.58",
-          "grafana_agent.cos_agent": "0.25",
-          "operator_libs_linux.systemd": "1.5"
-        },
-        "src_modules": [
-          "charm_state",
-          "errors",
-          "factories",
-          "logrotate",
-          "manager_client",
-          "manager_service",
-          "models",
-          "utilities"
-        ],
-        "charmlibs_count": 0,
-        "charmlibs_names": [],
-        "charmlibs_specifiers": {},
-        "provides_own_library": false,
-        "has_terraform_module": true,
-        "tooling": [
-          "tox",
-          "make"
-        ],
-        "repo_sha": "ac390dabc70a0af7b1cde59ac1eca8d8e4da0f18",
-        "last_commit": "2026-12-14T11:37:00+01:00",
-        "stale": false,
-        "architecture": [
-          "part-reconcile"
-        ],
-        "charmhub_listing": "unlisted"
-      }
-    }
-  },
   "glauth-utils": {
     "name": "glauth-utils",
     "team": "",
@@ -399870,8 +396595,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "2d04ce3aee82b58a30aaec79d0f354ab4c33d596",
-        "last_commit": "2026-12-17T00:12:07+02:00",
+        "repo_sha": "1afaaebaed52c7329c12e10743ceccea387a710c",
+        "last_commit": "2026-12-28T03:49:44+02:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -422921,839 +419646,6 @@
       }
     }
   },
-  "livepatch-machine-charm": {
-    "name": "livepatch-machine-charm",
-    "team": "",
-    "repo_url": "https://github.com/canonical/livepatch-machine-charm",
-    "features": {
-      "ops.collect-status": {
-        "present": false,
-        "evidence": [],
-        "score": "clear-gap",
-        "rationale": "charm sets status directly \u2014 migrate to collect-status for proper status aggregation"
-      },
-      "ops.status-set-directly": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 329,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/charm.py",
-            "line": 594,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          },
-          {
-            "file": "src/actions/schema_upgrade.py",
-            "line": 28,
-            "detector_kind": "regex",
-            "snippet": ".unit.status ="
-          }
-        ]
-      },
-      "ops.secrets": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no obviously sensitive config options"
-      },
-      "ops.stored-state": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "absence is desirable \u2014 StoredState is discouraged for new code"
-      },
-      "ops.relation-app-data": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has 5 provides/requires relations \u2014 app-scope data is the canonical bag"
-      },
-      "ops.pebble-ready": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.pebble-custom-notice": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "ops.leader-events": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.open-ports": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.action-handlers": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 127,
-            "detector_kind": "regex",
-            "snippet": "on.enable_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 128,
-            "detector_kind": "regex",
-            "snippet": "on.schema_upgrade_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 129,
-            "detector_kind": "regex",
-            "snippet": "on.set_basic_users_action"
-          },
-          {
-            "file": "src/charm.py",
-            "line": 130,
-            "detector_kind": "regex",
-            "snippet": "on.restart_action"
-          }
-        ]
-      },
-      "pebble.checks": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "not a K8s workload charm"
-      },
-      "pebble.log-forwarding": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "pebble.restart-delay": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.unit-tests": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.harness": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/unit/test_charm.py",
-            "line": 14,
-            "detector_kind": "import",
-            "snippet": "from ops.testing import ActionFailed, Harness"
-          }
-        ]
-      },
-      "ops-scenario.unit-tests.scenario": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops-scenario.context-identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "jubilant.integration-tests": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but no jubilant import \u2014 likely using older harness/pytest-operator"
-      },
-      "testing.pytest-operator": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "tests/integration/utils.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 22,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 80,
-            "detector_kind": "regex",
-            "snippet": "def test_livepatch_server(self, ops_test"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 85,
-            "detector_kind": "regex",
-            "snippet": "def test_charm_crash(self, ops_test"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 97,
-            "detector_kind": "regex",
-            "snippet": "def test_scale_up_and_down(self, ops_test"
-          },
-          {
-            "file": "tests/integration/test_charm.py",
-            "line": 109,
-            "detector_kind": "regex",
-            "snippet": "def test_integration_with_pro_airgapped_server(self, ops_test"
-          },
-          {
-            "file": "tests/integration/helpers.py",
-            "line": 11,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          },
-          {
-            "file": "tests/integration/conftest.py",
-            "line": 19,
-            "detector_kind": "import",
-            "snippet": "from pytest_operator.plugin import OpsTest"
-          }
-        ]
-      },
-      "testing.zaza": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 no tests/tests.yaml found"
-      },
-      "testing.juju-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": ".github/workflows/integration_test.yaml",
-            "line": 21,
-            "detector_kind": "ci-juju-channel",
-            "snippet": "3.5/stable"
-          }
-        ]
-      },
-      "testing.juju-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.juju-4.1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
-      },
-      "testing.pytest-jubilant": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.pytest-log-config": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "pyproject.toml",
-            "line": 0,
-            "detector_kind": "pytest-config-key",
-            "snippet": "[tool.pytest.ini_options] log_cli_level='INFO'"
-          },
-          {
-            "file": "pytest.ini",
-            "line": 0,
-            "detector_kind": "pytest-config-key",
-            "snippet": "[pytest] log_cli_level=INFO"
-          }
-        ]
-      },
-      "testing.caplog": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "testing.concierge": {
-        "present": false,
-        "evidence": [],
-        "score": "worth-considering",
-        "rationale": "charm has tests/integration/ but its CI provisions Juju by hand \u2014 concierge declares the environment instead, and is what the charm-tech workflows assume"
-      },
-      "charmlibs.namespace": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.data-platform": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 16,
-            "detector_kind": "import",
-            "snippet": "from charms.data_platform_libs.v0.data_interfaces import DatabaseRequires"
-          }
-        ]
-      },
-      "charmlibs.observability": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.cos-agent": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "src/charm.py",
-            "line": 17,
-            "detector_kind": "import",
-            "snippet": "from charms.grafana_agent.v0.cos_agent import COSAgentProvider"
-          }
-        ]
-      },
-      "charmlibs.rolling-ops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.rollingops": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tls-certificates": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.auth-proxy": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.forward-auth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.istio-metadata": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.k8s-backup-target": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.ldap": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.oauth": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.openfga": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "charmlibs.interfaces.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.lightkube": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "python.pydantic": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-relation": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.typed-config.params": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "typed action parameters are reported, not scored \u2014 the charm may have no actions"
-      },
-      "ops.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "ops.tracing.manual": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not depend on ops[tracing]"
-      },
-      "ops.typed-config.handled-errors": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "charm does not use the typed config/params API"
-      },
-      "db.postgresql": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires database-legacy: pgsql"
-          },
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "requires database: postgresql_client"
-          }
-        ]
-      },
-      "db.mysql": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.mongodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.redis": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.opensearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.elasticsearch": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.kafka": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.cassandra": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.etcd": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.memcached": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.influxdb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.zookeeper": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.arangodb": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.db2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "db.none": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "iface.ingress": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.metrics": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.logs": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.dashboards": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "metadata.yaml",
-            "line": 0,
-            "detector_kind": "requires-interface",
-            "snippet": "provides cos-agent: cos_agent"
-          }
-        ]
-      },
-      "iface.tracing": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.tls": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no container and no opened ports \u2014 no visible workload to integrate"
-      },
-      "iface.object-storage": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "iface.identity": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "descriptive signal \u2014 not every workload needs this integration"
-      },
-      "requires-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-3": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires=3"
-          }
-        ]
-      },
-      "requires-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-6-10": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-11-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-1": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-2": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "provides=2"
-          }
-        ]
-      },
-      "provides-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-4": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "provides-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-0": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-1": {
-        "present": true,
-        "evidence": [
-          {
-            "file": "charmcraft.yaml",
-            "line": 0,
-            "detector_kind": "relation-count",
-            "snippet": "requires-optional=1"
-          }
-        ]
-      },
-      "requires-optional-2": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-3": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-4-5": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "requires-optional-6-plus": {
-        "present": false,
-        "evidence": [],
-        "score": "not-applicable",
-        "rationale": "no rule defined for this feature"
-      },
-      "__meta__": {
-        "has_containers": false,
-        "relations": [
-          {
-            "name": "website",
-            "role": "provides",
-            "interface": "http"
-          },
-          {
-            "name": "cos-agent",
-            "role": "provides",
-            "interface": "cos_agent"
-          },
-          {
-            "name": "database-legacy",
-            "role": "requires",
-            "interface": "pgsql"
-          },
-          {
-            "name": "database",
-            "role": "requires",
-            "interface": "postgresql_client"
-          },
-          {
-            "name": "pro-airgapped-server",
-            "role": "requires",
-            "interface": "livepatch-pro-airgapped-server"
-          },
-          {
-            "name": "livepatch",
-            "role": "peers",
-            "interface": "livepatch"
-          }
-        ],
-        "config_keys": [],
-        "secret_like_config": [],
-        "secret_typed_config": [],
-        "has_integration_tests": true,
-        "is_reactive": false,
-        "is_legacy_classic": false,
-        "is_subordinate": false,
-        "is_workload_less": true,
-        "charm_name": "canonical-livepatch-server",
-        "charmcraft_plugins": [],
-        "bases": [],
-        "min_juju_version": null,
-        "max_juju_version": null,
-        "ops_requirement": "==2.17.0",
-        "ops_requirement_source": "requirements.txt",
-        "ops_min_version": "2.17.0",
-        "charm_user": null,
-        "library_count": 3,
-        "library_names": [
-          "grafana_agent",
-          "operator_libs_linux",
-          "data_platform_libs"
-        ],
-        "library_versions": {
-          "data_platform_libs.data_interfaces": "0.40",
-          "grafana_agent.cos_agent": "0.3",
-          "operator_libs_linux.snap": "2.3"
-        },
-        "src_modules": [
-          "state"
-        ],
-        "charmlibs_count": 0,
-        "charmlibs_names": [],
-        "charmlibs_specifiers": {},
-        "provides_own_library": false,
-        "has_terraform_module": false,
-        "tooling": [
-          "tox",
-          "make"
-        ],
-        "repo_sha": "07cf305963d5bb9aabf73acf6ae3a0ad856a6528",
-        "last_commit": "2026-12-08T15:31:41+02:00",
-        "stale": false,
-        "architecture": [],
-        "charmhub_listing": "listed"
-      }
-    }
-  },
   "maas-image-mirror-operator": {
     "name": "maas-image-mirror-operator",
     "team": "",
@@ -428003,8 +423895,8 @@
         "tooling": [
           "make"
         ],
-        "repo_sha": "d1d1a88af2221e49392854cb46daca94ad9fb449",
-        "last_commit": "2026-12-20T16:21:53Z",
+        "repo_sha": "d850541670f72cc7d7ba0fd8cdd852f2bdefc3cd",
+        "last_commit": "2026-12-27T04:33:34Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -458038,8 +453930,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "37c37c3080442315d433495091541d5e41cf3267",
-        "last_commit": "2026-12-18T13:06:46+02:00",
+        "repo_sha": "fda3784672169856fd3505d8fe2301cc2c351e1d",
+        "last_commit": "2026-12-21T07:53:08+02:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -465444,9 +461336,9 @@
         ],
         "min_juju_version": "3.1",
         "max_juju_version": null,
-        "ops_requirement": "==3.10.1",
+        "ops_requirement": "==3.11.0",
         "ops_requirement_source": "pyproject.toml",
-        "ops_min_version": "3.10.1",
+        "ops_min_version": "3.11.0",
         "charm_user": null,
         "library_count": 6,
         "library_names": [
@@ -465477,8 +461369,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "d5d4e4570ce3982e25496e0d866ceaaf5b421855",
-        "last_commit": "2026-12-11T11:21:21Z",
+        "repo_sha": "272acff0d34d51727b3c08e6f71707400be876dd",
+        "last_commit": "2026-12-28T01:25:11Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -468019,8 +463911,8 @@
         "tooling": [
           "make"
         ],
-        "repo_sha": "604b8b6b12392dc3a90c1aec7a423dcde323fd37",
-        "last_commit": "2026-12-04T00:29:43+01:00",
+        "repo_sha": "02feaecf639a4df5512099b38fdd79fc8bd75fb4",
+        "last_commit": "2026-12-27T15:52:24+01:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -472069,8 +467961,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "4b6e0f4864a2b6a4b8e11c6815aa426b250d1c13",
-        "last_commit": "2026-12-19T07:12:58+02:00",
+        "repo_sha": "707bae2879bb3e23185f6c7c4fb2fb872d9ae77d",
+        "last_commit": "2026-12-21T08:57:15+02:00",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -541141,8 +537033,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "listed"
@@ -542086,8 +537978,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -542810,8 +538702,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -543549,8 +539441,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [],
         "charmhub_listing": "unlisted"
@@ -544388,8 +540280,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -545268,8 +541160,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "c336dd057353ef4b13abe1d57012acc2d3df8fae",
-        "last_commit": "2026-12-19T15:54:57Z",
+        "repo_sha": "9f90da129fcf8c2746e1141b39fcf80a9040f318",
+        "last_commit": "2026-12-26T12:14:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -582837,8 +578729,8 @@
         "provides_own_library": true,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "8664a7756380a63b8416a28973af091415114ddd",
-        "last_commit": "2026-12-20T16:22:17Z",
+        "repo_sha": "297ca3a484524a8ac7d6f38d676fa44bd20ebd3d",
+        "last_commit": "2026-12-27T01:21:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -583617,8 +579509,8 @@
         "provides_own_library": false,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "8664a7756380a63b8416a28973af091415114ddd",
-        "last_commit": "2026-12-20T16:22:17Z",
+        "repo_sha": "297ca3a484524a8ac7d6f38d676fa44bd20ebd3d",
+        "last_commit": "2026-12-27T01:21:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -584992,8 +580884,8 @@
         "provides_own_library": true,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "8664a7756380a63b8416a28973af091415114ddd",
-        "last_commit": "2026-12-20T16:22:17Z",
+        "repo_sha": "297ca3a484524a8ac7d6f38d676fa44bd20ebd3d",
+        "last_commit": "2026-12-27T01:21:39Z",
         "stale": false,
         "architecture": [
           "reconcile",
@@ -585784,8 +581676,8 @@
         "provides_own_library": false,
         "has_terraform_module": false,
         "tooling": [],
-        "repo_sha": "8664a7756380a63b8416a28973af091415114ddd",
-        "last_commit": "2026-12-20T16:22:17Z",
+        "repo_sha": "297ca3a484524a8ac7d6f38d676fa44bd20ebd3d",
+        "last_commit": "2026-12-27T01:21:39Z",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -658414,6 +654306,12 @@
             "snippet": "import jubilant"
           },
           {
+            "file": "tests/integration/test_local_cnames.py",
+            "line": 11,
+            "detector_kind": "import",
+            "snippet": "import jubilant"
+          },
+          {
             "file": "tests/integration/conftest.py",
             "line": 21,
             "detector_kind": "import",
@@ -658737,7 +654635,7 @@
         "evidence": [
           {
             "file": "src/pihole_config.py",
-            "line": 11,
+            "line": 12,
             "detector_kind": "import",
             "snippet": "import pydantic"
           }
@@ -659128,6 +655026,7 @@
           "dhcp-netmask",
           "local-domain",
           "local-dns-records",
+          "local-cnames",
           "conditional-forwarding",
           "dhcp-reservations"
         ],
@@ -659184,8 +655083,8 @@
         "tooling": [
           "tox"
         ],
-        "repo_sha": "68b265db42c0e4fdc4b0f4fdacc621b3edc1d7f8",
-        "last_commit": "2026-12-20T16:05:39-03:00",
+        "repo_sha": "91053da5d8576fbe4c8d29575cb7d981e03be22e",
+        "last_commit": "2026-12-21T00:42:43-03:00",
         "stale": false,
         "architecture": [
           "reconcile"
@@ -664964,6 +660863,951 @@
         "stale": false,
         "architecture": [
           "part-reconcile"
+        ],
+        "charmhub_listing": "listed"
+      }
+    }
+  },
+  "smo-observability-k8s-operator/charm": {
+    "name": "smo-observability-k8s-operator/charm",
+    "team": "",
+    "repo_url": "https://github.com/kaldrivon/smo-observability-k8s-operator",
+    "subpath": "charm",
+    "features": {
+      "ops.collect-status": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 189,
+            "detector_kind": "observe-event",
+            "snippet": "observe(self.on.collect_unit_status"
+          }
+        ]
+      },
+      "ops.status-set-directly": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.secrets": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 335,
+            "detector_kind": "call",
+            "snippet": "content = self.model.get_secret(id=str(sid)).get_content(refresh=True)"
+          }
+        ]
+      },
+      "ops.stored-state": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "absence is desirable \u2014 StoredState is discouraged for new code"
+      },
+      "ops.relation-app-data": {
+        "present": false,
+        "evidence": [],
+        "score": "worth-considering",
+        "rationale": "charm has 5 provides/requires relations \u2014 app-scope data is the canonical bag"
+      },
+      "ops.pebble-ready": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 200,
+            "detector_kind": "regex",
+            "snippet": "on.connector_pebble_ready"
+          },
+          {
+            "file": "src/charm.py",
+            "line": 205,
+            "detector_kind": "regex",
+            "snippet": "on.connector_pebble_ready"
+          },
+          {
+            "file": "src/charm.py",
+            "line": 215,
+            "detector_kind": "regex",
+            "snippet": "on.connector_pebble_ready"
+          }
+        ]
+      },
+      "ops.pebble-custom-notice": {
+        "present": false,
+        "evidence": [],
+        "score": "worth-considering",
+        "rationale": "K8s workload charm \u2014 custom notices let the workload signal events back to the charm"
+      },
+      "ops.leader-events": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.open-ports": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 813,
+            "detector_kind": "call",
+            "snippet": "self.unit.set_ports(*ports)"
+          }
+        ]
+      },
+      "ops.action-handlers": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "pebble.checks": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 708,
+            "detector_kind": "regex",
+            "snippet": "\"checks\": {"
+          }
+        ]
+      },
+      "pebble.log-forwarding": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 27,
+            "detector_kind": "import",
+            "snippet": "from charms.loki_k8s.v1.loki_push_api import LogForwarder"
+          }
+        ]
+      },
+      "pebble.restart-delay": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops-scenario.unit-tests": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "tests/unit/test_charm.py",
+            "line": 10,
+            "detector_kind": "import",
+            "snippet": "from ops import testing"
+          }
+        ]
+      },
+      "ops-scenario.unit-tests.harness": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops-scenario.unit-tests.scenario": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "tests/unit/test_charm.py",
+            "line": 10,
+            "detector_kind": "import",
+            "snippet": "from ops import testing"
+          }
+        ]
+      },
+      "ops-scenario.context-identity": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "jubilant.integration-tests": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 21,
+            "detector_kind": "import",
+            "snippet": "import jubilant"
+          },
+          {
+            "file": "tests/integration/conftest.py",
+            "line": 20,
+            "detector_kind": "import",
+            "snippet": "import jubilant"
+          }
+        ]
+      },
+      "testing.pytest-operator": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "testing.zaza": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 no tests/tests.yaml found"
+      },
+      "testing.juju-2": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
+      },
+      "testing.juju-3": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "../.github/workflows/integration.yaml",
+            "line": 69,
+            "detector_kind": "ci-juju-channel",
+            "snippet": "3.6/stable"
+          }
+        ]
+      },
+      "testing.juju-4": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
+      },
+      "testing.juju-4.0": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
+      },
+      "testing.juju-4.1": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 CI not seen installing this Juju version"
+      },
+      "testing.pytest-jubilant": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 121,
+            "detector_kind": "regex",
+            "snippet": "def test_deploy_blocks_until_configured(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 128,
+            "detector_kind": "regex",
+            "snippet": "def test_active_after_address_secret_and_certificate(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 152,
+            "detector_kind": "regex",
+            "snippet": "def test_actions_read_only_and_without_secrets(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 161,
+            "detector_kind": "regex",
+            "snippet": "def test_prometheus_scrapes_metrics_and_loads_alert_rules(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 181,
+            "detector_kind": "regex",
+            "snippet": "def test_grafana_receives_dashboards(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 207,
+            "detector_kind": "regex",
+            "snippet": "def test_loki_receives_logs(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 221,
+            "detector_kind": "regex",
+            "snippet": "def test_certificates_relation_serves_issued_certificate(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 232,
+            "detector_kind": "regex",
+            "snippet": "def test_receive_ca_cert_installs_ca_for_log_forwarding(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 245,
+            "detector_kind": "regex",
+            "snippet": "def test_config_error_and_recovery(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 254,
+            "detector_kind": "regex",
+            "snippet": "def test_workload_restart_reconciles(juju"
+          },
+          {
+            "file": "tests/integration/test_charm.py",
+            "line": 286,
+            "detector_kind": "regex",
+            "snippet": "def test_relation_removal_keeps_the_unit_working(juju"
+          }
+        ]
+      },
+      "testing.pytest-log-config": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "pyproject.toml",
+            "line": 0,
+            "detector_kind": "pytest-config-key",
+            "snippet": "[tool.pytest.ini_options] log_level='INFO'"
+          }
+        ]
+      },
+      "testing.caplog": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "tests/unit/test_charm.py",
+            "line": 613,
+            "detector_kind": "regex",
+            "snippet": "def test_secrets_never_in_status_logs_or_action_results(tmp_path, monkeypatch, caplog"
+          }
+        ]
+      },
+      "testing.concierge": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "../.github/workflows/integration.yaml",
+            "line": 69,
+            "detector_kind": "repo-file",
+            "snippet": "concierge prepare"
+          },
+          {
+            "file": "../.github/workflows/integration.yaml",
+            "line": 68,
+            "detector_kind": "repo-file",
+            "snippet": "snap install --classic concierge"
+          }
+        ]
+      },
+      "charmlibs.namespace": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.data-platform": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.observability": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.cos-agent": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.rolling-ops": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.rollingops": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.tls-certificates": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "src/charm.py",
+            "line": 29,
+            "detector_kind": "import",
+            "snippet": "from charms.tls_certificates_interface.v4.tls_certificates import ("
+          }
+        ]
+      },
+      "charmlibs.interfaces.tls-certificates": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.auth-proxy": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.forward-auth": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.istio-metadata": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.k8s-backup-target": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.ldap": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.oauth": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.openfga": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "charmlibs.interfaces.tracing": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "python.lightkube": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "python.pydantic": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.typed-relation": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.typed-config": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.typed-config.params": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "typed action parameters are reported, not scored \u2014 the charm may have no actions"
+      },
+      "ops.tracing": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "ops.tracing.manual": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "charm does not depend on ops[tracing]"
+      },
+      "ops.typed-config.handled-errors": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "charm does not use the typed config/params API"
+      },
+      "db.postgresql": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.mysql": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.mongodb": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.redis": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.opensearch": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.elasticsearch": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.kafka": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.cassandra": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.etcd": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.memcached": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.influxdb": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.zookeeper": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.arangodb": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.db2": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "db.none": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "requires-interface",
+            "snippet": "no listed interface required"
+          }
+        ]
+      },
+      "iface.ingress": {
+        "present": false,
+        "evidence": [],
+        "score": "worth-considering",
+        "rationale": "charm serves network traffic but declares no ingress integration"
+      },
+      "iface.metrics": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "requires-interface",
+            "snippet": "provides metrics-endpoint: prometheus_scrape"
+          }
+        ]
+      },
+      "iface.logs": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "requires-interface",
+            "snippet": "requires logging: loki_push_api"
+          }
+        ]
+      },
+      "iface.dashboards": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "requires-interface",
+            "snippet": "provides grafana-dashboard: grafana_dashboard"
+          }
+        ]
+      },
+      "iface.tracing": {
+        "present": false,
+        "evidence": [],
+        "score": "worth-considering",
+        "rationale": "workload charm with no way to send traces to COS \u2014 integrate via tracing"
+      },
+      "iface.tls": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "requires-interface",
+            "snippet": "requires certificates: tls-certificates"
+          }
+        ]
+      },
+      "iface.object-storage": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 not every workload needs this integration"
+      },
+      "iface.identity": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "descriptive signal \u2014 not every workload needs this integration"
+      },
+      "requires-0": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-1": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-2": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-3": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "relation-count",
+            "snippet": "requires=3"
+          }
+        ]
+      },
+      "requires-4": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-5": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-6-10": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-11-plus": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-0": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-1": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-2": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "relation-count",
+            "snippet": "provides=2"
+          }
+        ]
+      },
+      "provides-3": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-4": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-5": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "provides-6-plus": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-optional-0": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-optional-1": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-optional-2": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-optional-3": {
+        "present": true,
+        "evidence": [
+          {
+            "file": "charmcraft.yaml",
+            "line": 0,
+            "detector_kind": "relation-count",
+            "snippet": "requires-optional=3"
+          }
+        ]
+      },
+      "requires-optional-4-5": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "requires-optional-6-plus": {
+        "present": false,
+        "evidence": [],
+        "score": "not-applicable",
+        "rationale": "no rule defined for this feature"
+      },
+      "__meta__": {
+        "has_containers": true,
+        "relations": [
+          {
+            "name": "metrics-endpoint",
+            "role": "provides",
+            "interface": "prometheus_scrape"
+          },
+          {
+            "name": "grafana-dashboard",
+            "role": "provides",
+            "interface": "grafana_dashboard"
+          },
+          {
+            "name": "logging",
+            "role": "requires",
+            "interface": "loki_push_api"
+          },
+          {
+            "name": "certificates",
+            "role": "requires",
+            "interface": "tls-certificates"
+          },
+          {
+            "name": "receive-ca-cert",
+            "role": "requires",
+            "interface": "certificate_transfer"
+          },
+          {
+            "name": "smo-peers",
+            "role": "peers",
+            "interface": "smo_observability_peers"
+          }
+        ],
+        "config_keys": [
+          "source-id",
+          "smo-url",
+          "mns-root",
+          "fault-mns-root",
+          "prov-mns-root",
+          "file-data-mns-root",
+          "mns-version",
+          "fault-mns-name",
+          "tmf639-base",
+          "tmf642-base",
+          "fault-interface",
+          "alarm-list-dn",
+          "alarm-list-covers-all",
+          "oauth2-token-url",
+          "oauth2-client-id",
+          "oauth2-scope",
+          "oauth2-auth-method",
+          "credentials-secret",
+          "trusted-ca",
+          "fault-poll-interval",
+          "metrics-scrape-interval",
+          "fault-subscribe",
+          "pm-subscribe",
+          "pm-streaming",
+          "callback-base-url",
+          "callback-allowed-sources",
+          "inventory-interval",
+          "inventory-dns",
+          "inventory-container-dns",
+          "pm-interval",
+          "pm-allowed-file-hosts",
+          "pm-file-jobs",
+          "pm-send-token-to-file-hosts",
+          "pm-rewrite-file-hosts",
+          "pm-sftp-host",
+          "pm-sftp-port",
+          "pm-sftp-user",
+          "pm-sftp-host-key",
+          "pm-sftp-directory",
+          "pm-sftp-patterns",
+          "r1-dme-types",
+          "r1-api-root",
+          "r1-interval",
+          "snmp-enabled",
+          "snmp-port",
+          "snmp-v3-user",
+          "snmp-v3-auth-protocol",
+          "snmp-v3-priv-protocol",
+          "snmp-v3-engine-id",
+          "snmp-allow-v2c",
+          "snmp-allowed-sources",
+          "snmp-heartbeat-timeout",
+          "snmp-mapping",
+          "measurement-allowlist",
+          "max-alarm-series",
+          "max-pm-series",
+          "pm-per-object",
+          "ves-enabled",
+          "ves-user",
+          "ves-allow-unauthenticated",
+          "intent-report-dns",
+          "pm-late-window",
+          "stale-after",
+          "use-juju-proxy",
+          "log-level",
+          "ha-mode",
+          "cross-domain-dashboard"
+        ],
+        "secret_like_config": [
+          "credentials-secret"
+        ],
+        "secret_typed_config": [
+          "credentials-secret"
+        ],
+        "has_integration_tests": true,
+        "is_reactive": false,
+        "is_legacy_classic": false,
+        "is_subordinate": false,
+        "is_workload_less": false,
+        "charm_name": "smo-observability-k8s",
+        "charmcraft_plugins": [
+          "uv",
+          "dump"
+        ],
+        "bases": [],
+        "min_juju_version": "3.6",
+        "max_juju_version": null,
+        "ops_requirement": ">=2.17,<4",
+        "ops_requirement_source": "pyproject.toml",
+        "ops_min_version": "2.17",
+        "charm_user": null,
+        "library_count": 4,
+        "library_names": [
+          "loki_k8s",
+          "grafana_k8s",
+          "tls_certificates_interface",
+          "prometheus_k8s"
+        ],
+        "library_versions": {
+          "grafana_k8s.grafana_dashboard": "0.54",
+          "loki_k8s.loki_push_api": "1.35",
+          "prometheus_k8s.prometheus_scrape": "0.67",
+          "tls_certificates_interface.tls_certificates": "4.30"
+        },
+        "src_modules": [],
+        "charmlibs_count": 0,
+        "charmlibs_names": [],
+        "charmlibs_specifiers": {},
+        "provides_own_library": false,
+        "has_terraform_module": false,
+        "tooling": [
+          "tox"
+        ],
+        "repo_sha": "9882b84b2d0560765792ddc2a23243ecb50d3f69",
+        "last_commit": "2026-12-27T16:56:39-05:00",
+        "stale": false,
+        "architecture": [
+          "reconcile"
         ],
         "charmhub_listing": "listed"
       }
